@@ -782,6 +782,7 @@ int ufc_update_request(enum ufc_user_type user, enum ufc_ctrl_type type, s32 new
 
 	return 0;
 }
+EXPORT_SYMBOL_GPL(ufc_update_request);
 
 /*********************************************************************
  *                          PM QOS CONTROL                           *
@@ -1825,3 +1826,4 @@ module_exit(exynos_ufcc_exit);
 MODULE_SOFTDEP("pre: exynos-acme");
 MODULE_DESCRIPTION("Exynos UFCC driver");
 MODULE_LICENSE("GPL");
+
