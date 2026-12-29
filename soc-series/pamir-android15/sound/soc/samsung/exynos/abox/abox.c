@@ -63,6 +63,10 @@
 #include "abox_vss.h"
 #include "abox.h"
 
+#if IS_ENABLED(CONFIG_SND_SOC_SAMSUNG_AUDIO)
+#include <sound/samsung/sec_audio_exynos.h>
+#endif
+
 #ifdef CONFIG_SOC_EXYNOS8895
 #define ABOX_PAD_NORMAL				(0x3048)
 #define ABOX_PAD_NORMAL_MASK			(0x10000000)
@@ -2418,6 +2422,12 @@ static void abox_system_ipc_handler(struct device *dev,
 					type);
 			break;
 		}
+#if IS_ENABLED(CONFIG_SND_SOC_SAMSUNG_AUDIO)
+		set_abox_fault_state(system_msg->param1, system_msg->param2,
+				system_msg->param3, system_msg->bundle.param_s32[1]);
+		set_audio_mode_state(data->audio_mode, data->audio_mode_time);
+		abox_debug_string_update();
+#endif
 		abox_failsafe_report(dev, true);
 		break;
 	}
@@ -2573,6 +2583,9 @@ void abox_silent_reset(struct abox_data *data, bool reset)
 		if (reset) {
 			abox_info(data->dev, "silent reset\n");
 			exynos_pmu_write(ABOX_OPTION, ABOX_OPTION_MASK);
+#if IS_ENABLED(CONFIG_SND_SOC_SAMSUNG_AUDIO)
+			send_adsp_silent_reset_ev();
+#endif
 		} else {
 			exynos_pmu_write(ABOX_OPTION, 0x0);
 		}
@@ -3676,6 +3689,14 @@ int abox_notify_modem_event(enum abox_modem_event event)
 	if (system_msg->msgtype)
 		abox_request_ipc(dev, msg.ipcid, &msg, sizeof(msg), 1, 0);
 
+#if IS_ENABLED(CONFIG_SND_SOC_SAMSUNG_AUDIO)
+	set_modem_state(event);
+	if (event == ABOX_MODEM_EVENT_EXIT) {
+		set_abox_fault_state(TYPE_ABOX_VSSERROR, 0, 0, 0);
+		set_audio_mode_state(data->audio_mode, data->audio_mode_time);
+		abox_debug_string_update();
+	}
+#endif
 	return NOTIFY_DONE;
 }
 EXPORT_SYMBOL(abox_notify_modem_event);
@@ -4302,6 +4323,15 @@ static int samsung_abox_probe(struct platform_device *pdev)
 
 	pm_runtime_put(dev);
 
+#if IS_ENABLED(CONFIG_SND_SOC_SAMSUNG_AUDIO)
+#if IS_ENABLED(CONFIG_SAMSUNG_PRODUCT_SHIP)
+	data->debug_mode = DEBUG_MODE_NONE;
+	abox_info(dev, "debug_mode NONE\n");
+#else
+	data->debug_mode = DEBUG_MODE_FILE;
+	abox_info(dev, "debug_mode FILE\n");
+#endif
+#endif
 	abox_info(dev, "%s: probe complete\n", __func__);
 	return 0;
 }

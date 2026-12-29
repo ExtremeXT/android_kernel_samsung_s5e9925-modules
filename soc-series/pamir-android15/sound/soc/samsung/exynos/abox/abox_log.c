@@ -20,6 +20,10 @@
 #include "abox_log.h"
 #include "abox_memlog.h"
 
+#if IS_ENABLED(CONFIG_SND_SOC_SAMSUNG_AUDIO)
+#include <sound/samsung/sec_audio_exynos.h>
+#endif
+
 #undef VERBOSE_LOG
 
 #undef TEST
@@ -115,6 +119,12 @@ static void abox_log_flush(struct device *dev,
 			log_buffer->index_reader, log_buffer->size);
 
 	mutex_lock(&info->lock);
+
+#if IS_ENABLED(CONFIG_SND_SOC_SAMSUNG_AUDIO)
+	if (info->id == 0)
+		abox_log_extra_copy(log_buffer->buffer,
+				log_buffer->index_reader, index_writer, log_buffer->size);
+#endif
 
 	if (log_buffer->index_reader > index_writer) {
 		abox_log_memcpy(info->dev, kernel_buffer,
