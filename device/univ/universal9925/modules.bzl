@@ -25,26 +25,6 @@ _COMMON_KERNEL_VENDOR_DLKM_MODULE_LIST = [
 
 # vendor_boot modules. In vendor_boot
 _VENDOR_MODULE_LIST = [
-	"drivers/samsung/sec_mparam.ko",
-	"drivers/mfd/max77705/mfd_max77705.ko",
-	"drivers/staging/android/switch/switch_class.ko",
-	"drivers/samsung/sec_class.ko",
-	"drivers/samsung/sec_param.ko",
-	"drivers/samsung/misc/vbus_notifier.ko",
-	"drivers/battery/charger/max77705_charger.ko",
-	"drivers/battery/charger/pca9468_charger.ko",
-	"drivers/battery/wireless/mfc_charger.ko",
-	"drivers/battery/common/sec_direct_charger.ko",
-	"drivers/battery/common/sec_battery_m.ko",
-	"drivers/battery/fuelgauge/max77705_fuelgauge.ko",
-	"drivers/usb/typec/maxim/max77705/pdic_max77705.ko",
-	"drivers/usb/typec/manager/usb_typec_manager_notifier.ko",
-	"drivers/usb/notify/usb_notify_layer.ko",
-	"drivers/usb/notify/usb_notifier.ko",
-	"drivers/muic-mcd/common_muic.ko",
-        "drivers/battery/common/sec_pd.ko",
-        "drivers/usb/typec/common/pdic_notifier_module.ko",
-        "drivers/usb/typec/manager/if_cb_manager.ko",
 ]
 
 # Only for debug/developement. In vendor_boot
@@ -58,9 +38,6 @@ _VENDOR_DEV_DLKM_MODULE_LIST = [
 
 # In vendor_dlkm
 _VENDOR_DLKM_MODULE_LIST = [
-    "drivers/input/touchscreen/sec_input/sec_common_fn.ko",
-    "drivers/input/touchscreen/sec_input/sec_cmd.ko",
-    "drivers/input/touchscreen/stm/stm_spi/stm_ts_spi.ko",
 ]
 
 # In vendor_dlkm
