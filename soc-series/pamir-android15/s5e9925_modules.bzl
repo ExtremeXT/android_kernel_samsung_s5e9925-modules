@@ -154,6 +154,7 @@ _VENDOR_DLKM_MODULE_LIST = [
     "drivers/soc/samsung/exynos/gnssif/gnssif.ko",
     "drivers/soc/samsung/exynos/exynos-ppmpu.ko",
     "drivers/block/zram/vendor_zram.ko",
+    "mm/sec_mm/sec_mm.ko",
 ]
 
 _VENDOR_DLKM_BOOT_COMPLETE_MODULE_LIST = [

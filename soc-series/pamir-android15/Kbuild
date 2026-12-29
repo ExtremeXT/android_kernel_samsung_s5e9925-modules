@@ -63,6 +63,7 @@ obj-y += drivers/usb/host/
 obj-y += drivers/vision/
 obj-y += drivers/watchdog/
 obj-y += kernel/sched/ems/
+obj-y += mm/sec_mm/
 obj-y += sound/soc/codecs/
 obj-y += sound/soc/samsung/exynos/
 obj-y += sound/usb/
