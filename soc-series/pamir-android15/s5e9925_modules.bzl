@@ -91,7 +91,6 @@ _VENDOR_MODULE_LIST = [
     "drivers/dma-buf/heaps/samsung/samsung_dma_heap.ko",
     "drivers/pci/controller/dwc/pcie-exynos-rc-core.ko",
     "drivers/iommu/samsung/exynos-pcie-iommu.ko",
-    "drivers/gud/gud-s5e9925/MobiCoreDriver/mcDrvModule.ko",
     "drivers/soc/samsung/exynos/exynos-hdcp/hdcp2.ko",
     "drivers/irqchip/exynos/irq-gic-v3-vh.ko",
     "drivers/dpu/exynos-drm.ko",
@@ -99,13 +98,10 @@ _VENDOR_MODULE_LIST = [
     "drivers/phy/samsung/phy-exynos-mipi-dsim.ko",
     "drivers/dpu/panel/panel-samsung-s6e3fac.ko",
     "drivers/dpu/panel/panel-samsung-s6e3fab.ko",
-    # "drivers/usb/typec/samsung/s2m_pdic_module.ko",
     "drivers/phy/samsung/phy-exynos-usbdrd-super.ko",
     "drivers/phy/samsung/tusb2e11_repeater.ko",
     "drivers/usb/dwc3/dwc3-exynos-usb.ko",
     "drivers/usb/dwc3/exynos_usb_debug.ko",
-    # "drivers/usb/notify_lsi/usb_notify_layer.ko",
-    # "drivers/usb/notify_lsi/usb_notifier.ko",
     "drivers/usb/gadget/function/usb_f_dm.ko",
     "drivers/usb/gadget/function/usb_f_rndis_mp.ko",
     "drivers/scaler/scaler.ko",
@@ -131,13 +127,6 @@ _VENDOR_MODULE_LIST = [
     "sound/soc/samsung/exynos/vts/snd-soc-samsung-vts.ko",
     "sound/soc/samsung/exynos/slif/snd-soc-samsung-slif.ko",
     "sound/soc/samsung/exynos/snd-soc-dp_dma.ko",
-    # "drivers/soc/samsung/exynos/profiler/exynos-profiler-fn.ko",
-    # "drivers/soc/samsung/exynos/profiler/exynos-main-profiler.ko",
-    # "drivers/soc/samsung/exynos/profiler/exynos-cpu-profiler.ko",
-    # "drivers/soc/samsung/exynos/profiler/exynos-mif-profiler.ko",
-    # "drivers/soc/samsung/exynos/profiler/exynos-gpu-profiler.ko",
-    # "drivers/soc/samsung/exynos/profiler/submodule/sgpu-profiler.ko",
-    # "drivers/soc/samsung/exynos/profiler/submodule/sgpu-profiler-governor.ko",
 ]
 
 _VENDOR_DEV_MODULE_LIST = [
@@ -154,7 +143,6 @@ _VENDOR_DLKM_MODULE_LIST = [
     # For vendor_dlkm in order
     "drivers/pwm/pwm-exynos.ko",
     "drivers/soc/samsung/exynos/secmem.ko",
-    "drivers/gud/gud-s5e9925/TlcTui/t-base-tui.ko",
     "drivers/vision/npu.ko",
     "drivers/soc/samsung/exynos/cpif/cpif.ko",
     "drivers/iommu/samsung/exynos-cpif-iommu.ko",
