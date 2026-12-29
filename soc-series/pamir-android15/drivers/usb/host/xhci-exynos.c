@@ -48,8 +48,8 @@ static const struct xhci_driver_overrides xhci_exynos_overrides __initconst = {
 	.reset = xhci_exynos_setup,
 	.start = xhci_exynos_start,
 	.add_endpoint = xhci_exynos_add_endpoint,
-	// .bus_suspend = xhci_exynos_bus_suspend,
-	// .bus_resume = xhci_exynos_bus_resume,
+	.bus_suspend = xhci_exynos_bus_suspend,
+	.bus_resume = xhci_exynos_bus_resume,
 };
 
 int xhci_exynos_bus_suspend(struct usb_hcd *hcd)
@@ -534,7 +534,7 @@ static const struct xhci_plat_priv xhci_plat_marvell_armada = {
 };
 
 static const struct xhci_plat_priv xhci_plat_marvell_armada3700 = {
-	// .init_quirk = xhci_mvebu_a3700_init_quirk,
+	.init_quirk = xhci_mvebu_a3700_init_quirk,
 };
 
 static const struct of_device_id usb_xhci_of_match[] = {

@@ -112,12 +112,6 @@ struct dwc3_exynos {
 	struct dwc3_exynos_config config;
 	bool			pullup_state;
 
-	/* Timer and retry count for USB device reconnection */
-	struct timer_list	usb_connect_timer;
-	int			retry_cnt;
-	int			retry_disable;
-	int			connection_fail;
-
 	struct delayed_work	usb_qos_lock_delayed_work;
 	int			is_perf;
 	int			lazy_vbus_up;
@@ -128,6 +122,7 @@ struct dwc3_exynos {
 	struct freq_qos_request qos_req_cpu_cl0;
 
 	bool			usb_data_enabled;
+	bool			id_active;
 #if IS_ENABLED(CONFIG_EXYNOS_ITMON) || IS_ENABLED(CONFIG_EXYNOS_ITMON_V2)
 	struct  notifier_block usb_itmon_nb;
 #endif

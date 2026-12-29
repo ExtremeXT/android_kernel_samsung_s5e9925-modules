@@ -107,7 +107,6 @@ static const struct of_device_id exynos_dwc3_match[] = {
 };
 MODULE_DEVICE_TABLE(of, exynos_dwc3_match);
 
-#if IS_ENABLED(CONFIG_DEBUG_SNAPSHOT)
 static int exynos_usb_panic_handler(struct notifier_block *nb,
 		unsigned long act, void *data)
 {
@@ -121,7 +120,7 @@ static int exynos_usb_panic_handler(struct notifier_block *nb,
 		return -ENOENT;
 	}
 
-	if (!pm_runtime_suspended(exynos->dwc->dev))
+	if (!pm_runtime_status_suspended(exynos->dwc->dev))
 		ret = dwc3_exynos_reg_dump(exynos);
 	else
 		pr_info("%s: USB block power is off, skipping SFR dump\n", __func__);
@@ -130,9 +129,7 @@ static int exynos_usb_panic_handler(struct notifier_block *nb,
 		pr_info("%s: error return %d\n", __func__, ret);
 	return 0;
 }
-#endif
 
-#if IS_ENABLED(CONFIG_EXYNOS_ITMON) || IS_ENABLED(CONFIG_EXYNOS_ITMON_V2)
 static int exynos_usb_itmon_handler(struct notifier_block *nb,
 		unsigned long act, void *data)
 {
@@ -146,7 +143,7 @@ static int exynos_usb_itmon_handler(struct notifier_block *nb,
 		return -ENOENT;
 	}
 
-	if (!pm_runtime_suspended(exynos->dwc->dev))
+	if (!pm_runtime_status_suspended(exynos->dwc->dev))
 		ret = dwc3_exynos_reg_dump(exynos);
 	else
 		pr_info("%s: USB block power is off, skipping SFR dump\n", __func__);
@@ -155,7 +152,6 @@ static int exynos_usb_itmon_handler(struct notifier_block *nb,
 		pr_info("%s: error return %d\n", __func__, ret);
 	return 0;
 }
-#endif
 
 inline u32 dwc3_exynos_readl(void __iomem *base, u32 offset)
 {
@@ -672,6 +668,7 @@ int dwc3_exynos_id_event(struct device *dev, int state)
 	if (!exynos)
 		return -ENOENT;
 
+	exynos->id_active = !state;
 	if (!exynos->usb_data_enabled) {
 		dev_info(exynos->dev, "skip the notification due to USB enumeration disabled\n");
 		return NOTIFY_OK;
@@ -1485,6 +1482,9 @@ static struct platform_driver dwc3_exynos_driver = {
 module_platform_driver(dwc3_exynos_driver);
 
 MODULE_SOFTDEP("pre:phy-exynos-usbdrd-super");
+#if IS_ENABLED(CONFIG_USB_REPEATER_TUSB2E11)
+MODULE_SOFTDEP("pre: repeater_tusb2e11_module");
+#endif
 MODULE_AUTHOR("Anton Tikhomirov <av.tikhomirov@samsung.com>");
 MODULE_LICENSE("GPL v2");
 MODULE_DESCRIPTION("DesignWare USB3 EXYNOS Glue Layer");
