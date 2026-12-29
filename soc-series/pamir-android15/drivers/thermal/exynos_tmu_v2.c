@@ -53,8 +53,8 @@
 #include <linux/pm_opp.h>
 
 #include "exynos_tmu.h"
-#include "../../../../../common/drivers/thermal/thermal_core.h"
-#include "../../../../../common/drivers/opp/opp.h"
+#include "thermal_core.h"
+#include "../opp/opp.h"
 #if IS_ENABLED(CONFIG_EXYNOS_ACPM_THERMAL)
 #include "exynos_acpm_tmu.h"
 #include <soc/samsung/exynos-pmu-if.h>
@@ -2715,6 +2715,7 @@ static int exynos_tmu_resume(struct device *dev)
 
 static SIMPLE_DEV_PM_OPS(exynos_tmu_pm,
 			 exynos_tmu_suspend, exynos_tmu_resume);
+
 #define EXYNOS_TMU_PM	(&exynos_tmu_pm)
 #else
 #define EXYNOS_TMU_PM	NULL
