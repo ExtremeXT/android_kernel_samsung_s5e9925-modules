@@ -9,7 +9,7 @@ filegroup(
         "Kconfig",
         "camera/Kconfig",
     ],
-    visibility = [ "//exynos/device:__subpackages__", ],
+    visibility = [ "//device:__subpackages__", ],
 )
 
 filegroup(
@@ -52,8 +52,8 @@ filegroup(
         "Makefile.include",
     ]),
     visibility = [
-        "//exynos/device:__subpackages__",
-        "//exynos/external-modules:__subpackages__",
+        "//device:__subpackages__",
+        "//external-modules:__subpackages__",
     ],
 )
 

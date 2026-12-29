@@ -14,8 +14,8 @@ subdir-ccflags-y := -I${ROOT_DIR}/${EXYNOS_SOC_DIR}/drivers/dpu  		\
                     -I${ROOT_DIR}/${EXYNOS_SOC_DIR}/drivers/dpu/cal_common 	\
                     -I${ROOT_DIR}/${EXYNOS_SOC_DIR}/drivers/dpu/exynos_p2	\
                     -I${ROOT_DIR}/${EXYNOS_SOC_DIR}/drivers/dpu/exynos_p2/cal_py	\
-                    -I${ROOT_DIR}/exynos/device/erd/erd8825/drivers/gpu/drm/samsung/panel \
-                    -I${ROOT_DIR}/exynos/device/erd/erd8825/include
+                    -I${ROOT_DIR}/device/erd/erd8825/drivers/gpu/drm/samsung/panel \
+                    -I${ROOT_DIR}/device/erd/erd8825/include
 
 subdir-ccflags-$(CONFIG_DRM_MCD_COMMON)	+= -I${ROOT_DIR}/${EXYNOS_SOC_DIR}/drivers/dpu/mcd_cal
 

@@ -15,7 +15,7 @@ ddk_module(
     kconfig = ":Kconfig",
     defconfig = ":defconfig",
     out = "sec_class.ko",
-    kernel_build="//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build="//soc-series/common:exynos_kernel_build",
     visibility = [
         "//exynos:__subpackages__",
     ],
@@ -50,7 +50,7 @@ kernel_module(
         "include/linux/sec_class.h",
     ],
     outs = ["sec_class.ko"],
-    kernel_build = "//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build = "//soc-series/common:exynos_kernel_build",
     visibility = [
         "//exynos:__subpackages__",
     ],

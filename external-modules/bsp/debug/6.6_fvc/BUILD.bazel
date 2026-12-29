@@ -35,9 +35,9 @@ kernel_module(
     name = "sec_debug_modules",
      srcs = [
         ":sec_debug_common_sources",
-        "//exynos/soc-series/common:exynos_soc_header",
-        "//exynos/external-modules/bsp/class:sec_class_fvc_headers",
-        "//exynos/external-modules/bsp/reboot/6.6:sec_reboot_fvc_headers",
+        "//soc-series/common:exynos_soc_header",
+        "//external-modules/bsp/class:sec_class_fvc_headers",
+        "//external-modules/bsp/reboot/6.6:sec_reboot_fvc_headers",
     ],
     outs = [
         "sec_debug_mode.ko",
@@ -61,11 +61,11 @@ kernel_module(
         "sec_debug_sched_info.ko",
     ],
     deps = [
-        "//exynos/soc-series/common:exynos_soc_module",
-        "//exynos/external-modules/bsp/class:sec_class_fvc",
-        "//exynos/external-modules/bsp/reboot/6.6:sec_reboot_fvc",
+        "//soc-series/common:exynos_soc_module",
+        "//external-modules/bsp/class:sec_class_fvc",
+        "//external-modules/bsp/reboot/6.6:sec_reboot_fvc",
     ],
-    kernel_build = "//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build = "//soc-series/common:exynos_kernel_build",
     visibility = [
         "//exynos:__subpackages__",
     ],

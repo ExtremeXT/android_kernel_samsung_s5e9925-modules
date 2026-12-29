@@ -38,7 +38,7 @@ def mx_kernel_rules(board, platform_version):
             allow_empty = True,
         ),
         visibility = [
-            "//exynos/device:__subpackages__",
+            "//device:__subpackages__",
         ],
     )
 

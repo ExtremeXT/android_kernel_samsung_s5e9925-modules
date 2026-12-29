@@ -17,7 +17,7 @@ ddk_module(
     ],
     out = "sec_debug_dprt.ko",
     kconfig = "src/Kconfig",
-    kernel_build="//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build="//soc-series/common:exynos_kernel_build",
     visibility = [
         "//exynos:__subpackages__",
     ],
@@ -31,10 +31,10 @@ ddk_module(
     ],
     out = "sec_debug_base_early.ko",
     kconfig = "src/Kconfig",
-    kernel_build="//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build="//soc-series/common:exynos_kernel_build",
     deps = [
-        "//exynos/soc-series/common:exynos_soc_ddk_header",
-        "//exynos/soc-series/common/drivers/soc/samsung/exynos/debug:dss",
+        "//soc-series/common:exynos_soc_ddk_header",
+        "//soc-series/common/drivers/soc/samsung/exynos/debug:dss",
     ],
     visibility = [
         "//exynos:__subpackages__",
@@ -50,14 +50,14 @@ ddk_module(
     ],
     out = "sec_debug.ko",
     kconfig = "src/Kconfig",
-    kernel_build="//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build="//soc-series/common:exynos_kernel_build",
     deps = [
         ":sec_debug_base_early",
         ":sec_debug_mode",
-        "//exynos/soc-series/common:exynos_soc_ddk_header",
-        "//exynos/soc-series/common/drivers/soc/samsung/exynos/debug:hardlockup-watchdog",
-        "//exynos/soc-series/common/drivers/soc/samsung/exynos/pmu-if:exynos-pmu-if",
-        "//exynos/external-modules/bsp/reboot/6.12:sec_reboot",
+        "//soc-series/common:exynos_soc_ddk_header",
+        "//soc-series/common/drivers/soc/samsung/exynos/debug:hardlockup-watchdog",
+        "//soc-series/common/drivers/soc/samsung/exynos/pmu-if:exynos-pmu-if",
+        "//external-modules/bsp/reboot/6.12:sec_reboot",
     ],
     visibility = [
         "//exynos:__subpackages__",
@@ -74,7 +74,7 @@ ddk_module(
     hdrs = ["include/linux/sec_debug.h"],
     includes = ["include"],
     kconfig = "src/Kconfig",
-    kernel_build="//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build="//soc-series/common:exynos_kernel_build",
     visibility = [
         "//exynos:__subpackages__",
     ],
@@ -89,7 +89,7 @@ ddk_module(
     hdrs = ["include/linux/sec_debug.h"],
     includes = ["include"],
     kconfig = "src/Kconfig",
-    kernel_build="//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build="//soc-series/common:exynos_kernel_build",
     deps = [
         ":sec_debug_mode",
     ],
@@ -108,7 +108,7 @@ ddk_module(
     hdrs = ["include/linux/sec_debug.h"],
     includes = ["include"],
     kconfig = "src/Kconfig",
-    kernel_build="//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build="//soc-series/common:exynos_kernel_build",
     deps = [
         ":softdog_ext",
         ":sec_debug_stacktrace",
@@ -126,7 +126,7 @@ ddk_module(
     ],
     out = "sec_debug_stacktrace.ko",
     kconfig = "src/Kconfig",
-    kernel_build="//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build="//soc-series/common:exynos_kernel_build",
     visibility = [
         "//exynos:__subpackages__",
     ],
@@ -140,10 +140,10 @@ ddk_module(
     ],
     out = "sec_debug_wdd_info.ko",
     kconfig = "src/Kconfig",
-    kernel_build="//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build="//soc-series/common:exynos_kernel_build",
     deps = [
         ":sec_debug_base_early",
-        "//exynos/soc-series/common/drivers/watchdog:s3c2410-wdt-ext",
+        "//soc-series/common/drivers/watchdog:s3c2410-wdt-ext",
     ],
     visibility = [
         "//exynos:__subpackages__",
@@ -160,14 +160,14 @@ ddk_module(
     hdrs = ["include/linux/sec_debug.h"],
     includes = ["include"],
     kconfig = "src/Kconfig",
-    kernel_build="//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build="//soc-series/common:exynos_kernel_build",
     deps =[
         ":sec_debug_base",
         ":sec_debug_extra_info",
-        "//exynos/soc-series/common:exynos_soc_ddk_header",
-        "//exynos/soc-series/common/drivers/soc/samsung/exynos/debug:dss",
-        "//exynos/soc-series/common/drivers/soc/samsung/exynos/pmu-if:exynos-pmu-if",
-        "//exynos/soc-series/common/drivers/soc/samsung/exynos/pm_qos:exynos-pm-qos",
+        "//soc-series/common:exynos_soc_ddk_header",
+        "//soc-series/common/drivers/soc/samsung/exynos/debug:dss",
+        "//soc-series/common/drivers/soc/samsung/exynos/pmu-if:exynos-pmu-if",
+        "//soc-series/common/drivers/soc/samsung/exynos/pm_qos:exynos-pm-qos",
     ],
     visibility = [
         "//exynos:__subpackages__",
@@ -182,10 +182,10 @@ ddk_module(
     ],
     out = "sec_debug_dtask.ko",
     kconfig = "src/Kconfig",
-    kernel_build="//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build="//soc-series/common:exynos_kernel_build",
     deps =[
-        "//exynos/soc-series/common:exynos_soc_ddk_header",
-        "//exynos/soc-series/common/drivers/soc/samsung/exynos/debug:dss",
+        "//soc-series/common:exynos_soc_ddk_header",
+        "//soc-series/common/drivers/soc/samsung/exynos/debug:dss",
     ],
     visibility = [
         "//exynos:__subpackages__",
@@ -205,12 +205,12 @@ ddk_module(
     ],
     includes = ["include"],
     kconfig = "src/Kconfig",
-    kernel_build="//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build="//soc-series/common:exynos_kernel_build",
     deps = [
         ":sec_debug_base_early",
         ":sec_debug_base",
-        "//exynos/soc-series/common:exynos_soc_ddk_header",
-        "//exynos/soc-series/common/drivers/soc/samsung/exynos/debug:dss",
+        "//soc-series/common:exynos_soc_ddk_header",
+        "//soc-series/common/drivers/soc/samsung/exynos/debug:dss",
     ],
     visibility = [
         "//exynos:__subpackages__",
@@ -225,14 +225,14 @@ ddk_module(
     ],
     out = "sec_debug_hardlockup_info.ko",
     kconfig = "src/Kconfig",
-    kernel_build="//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build="//soc-series/common:exynos_kernel_build",
     deps =[
         ":sec_debug_extra_info",
-        "//exynos/soc-series/common:exynos_soc_ddk_header",
-        "//exynos/soc-series/common/drivers/soc/samsung/exynos/debug:dss",
-        "//exynos/soc-series/common/drivers/soc/samsung/exynos/debug:ehld",
-        "//exynos/soc-series/common/drivers/soc/samsung/exynos/debug:hardlockup-watchdog",
-        "//exynos/soc-series/common/drivers/pinctrl/samsung:pinctrl-samsung-ext.ddk_header",
+        "//soc-series/common:exynos_soc_ddk_header",
+        "//soc-series/common/drivers/soc/samsung/exynos/debug:dss",
+        "//soc-series/common/drivers/soc/samsung/exynos/debug:ehld",
+        "//soc-series/common/drivers/soc/samsung/exynos/debug:hardlockup-watchdog",
+        "//soc-series/common/drivers/pinctrl/samsung:pinctrl-samsung-ext.ddk_header",
     ],
     visibility = [
         "//exynos:__subpackages__",
@@ -247,11 +247,11 @@ ddk_module(
     ],
     out = "sec_debug_sched_info.ko",
     kconfig = "src/Kconfig",
-    kernel_build="//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build="//soc-series/common:exynos_kernel_build",
     deps =[
         ":sec_debug_stacktrace",
-        "//exynos/soc-series/common:exynos_soc_ddk_header",
-        "//exynos/soc-series/common/drivers/soc/samsung/exynos/debug:dss",
+        "//soc-series/common:exynos_soc_ddk_header",
+        "//soc-series/common/drivers/soc/samsung/exynos/debug:dss",
     ],
     visibility = [
         "//exynos:__subpackages__",
@@ -266,10 +266,10 @@ ddk_module(
     ],
     out = "sec_debug_sched_report.ko",
     kconfig = "src/Kconfig",
-    kernel_build="//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build="//soc-series/common:exynos_kernel_build",
     deps =[
-        "//exynos/soc-series/common:exynos_soc_ddk_header",
-        "//exynos/soc-series/common/drivers/soc/samsung/exynos/debug:dss",
+        "//soc-series/common:exynos_soc_ddk_header",
+        "//soc-series/common/drivers/soc/samsung/exynos/debug:dss",
     ],
     visibility = [
         "//exynos:__subpackages__",
@@ -284,7 +284,7 @@ ddk_module(
     ],
     out = "sec_debug_kerror_report.ko",
     kconfig = "src/Kconfig",
-    kernel_build="//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build="//soc-series/common:exynos_kernel_build",
     visibility = [
         "//exynos:__subpackages__",
     ],
@@ -298,7 +298,7 @@ ddk_module(
     ],
     out = "sec_debug_dprm.ko",
     kconfig = "src/Kconfig",
-    kernel_build="//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build="//soc-series/common:exynos_kernel_build",
     deps =[
         ":sec_debug_base_early",
     ],
@@ -315,7 +315,7 @@ ddk_module(
     ],
     out = "sec_debug_reset_reason.ko",
     kconfig = "src/Kconfig",
-    kernel_build="//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build="//soc-series/common:exynos_kernel_build",
     deps =[
         ":sec_debug_extra_info",
     ],
@@ -332,11 +332,11 @@ ddk_module(
     ],
     out = "sec_debug_hw_param.ko",
     kconfig = "src/Kconfig",
-    kernel_build="//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build="//soc-series/common:exynos_kernel_build",
     deps =[
         ":sec_debug_extra_info",
-        "//exynos/external-modules/bsp/class:sec_class",
-        "//exynos/soc-series/common/drivers/soc/samsung/exynos/cal-if:cmupmucal",
+        "//external-modules/bsp/class:sec_class",
+        "//soc-series/common/drivers/soc/samsung/exynos/cal-if:cmupmucal",
     ],
     visibility = [
         "//exynos:__subpackages__",
@@ -351,7 +351,7 @@ ddk_module(
     ],
     out = "sec_debug_slab_info.ko",
     kconfig = "src/Kconfig",
-    kernel_build="//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build="//soc-series/common:exynos_kernel_build",
     deps =[
     ],
     visibility = [

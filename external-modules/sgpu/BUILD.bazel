@@ -1,4 +1,4 @@
-# exynos/external-modules/sgpu
+# external-modules/sgpu
 load(
     "//build/kernel/kleaf:kernel.bzl",
     "kernel_module",
@@ -10,7 +10,7 @@ filegroup(
         "Kconfig",
         "sgpu/Kconfig",
     ],
-    visibility = ["//exynos/device:__subpackages__"],
+    visibility = ["//device:__subpackages__"],
 )
 
 filegroup(
@@ -41,12 +41,12 @@ kernel_module(
     name = "sgpu",
     srcs = [
         ":sgpu_src",
-        "//exynos/soc-series/common:exynos_soc_header",
+        "//soc-series/common:exynos_soc_header",
     ],
     outs = [
         "sgpu/sgpu.ko",
     ],
-    kernel_build = "//exynos/soc-series/common:exynos_kernel_build",
-    visibility = ["//exynos/device:__subpackages__"],
-    deps = ["//exynos/soc-series/common:exynos_soc_module"],
+    kernel_build = "//soc-series/common:exynos_kernel_build",
+    visibility = ["//device:__subpackages__"],
+    deps = ["//soc-series/common:exynos_soc_module"],
 )

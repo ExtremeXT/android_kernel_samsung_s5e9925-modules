@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0
 # Copyright (C) 2026 The Android Open Source Project
-load("//exynos/device/erd/erd8825:model_variant_audio_modules.bzl","support_vts", "support_radio")
+load("//device/erd/erd8825:model_variant_audio_modules.bzl","support_vts", "support_radio")
 load("//build/kernel/kleaf:kernel.bzl", "kernel_module")
 
 _VENDOR_EARLY_MODULE_LIST = [
@@ -252,15 +252,15 @@ def define_s5e8825_soc_module(variant):
     kernel_module(
         name = "s5e8825_soc_module.{}".format(variant),
         srcs = [
-            "//exynos/soc-series/papaya-android15:exynos.soc_sources",
-            "//exynos/device/erd/erd8825:exynos.erd8825_sources",
+            "//soc-series/papaya-android15:exynos.soc_sources",
+            "//device/erd/erd8825:exynos.erd8825_sources",
         ],
         outs = MODULE_OUTS,
-        kernel_build = "//exynos/soc-series/common:exynos_kernel_build",
+        kernel_build = "//soc-series/common:exynos_kernel_build",
         visibility = [
-            "//exynos/device:__subpackages__",
-            "//exynos/soc-series:__subpackages__",
-            "//exynos/external-modules:__subpackages__",
+            "//device:__subpackages__",
+            "//soc-series:__subpackages__",
+            "//external-modules:__subpackages__",
         ],
     )
 

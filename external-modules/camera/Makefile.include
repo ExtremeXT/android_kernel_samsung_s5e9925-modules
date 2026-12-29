@@ -3,4 +3,4 @@
 # This file should be included by external modules that need to link to this
 # project.
 
-EXTRA_SYMBOLS += $(O)/../exynos/external-modules/camera/Module.symvers
+EXTRA_SYMBOLS += $(O)/../external-modules/camera/Module.symvers

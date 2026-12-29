@@ -3,7 +3,7 @@
 # This file should be included by external modules that need to link to this
 # project.
 
-KCFLAGS += -I$(KERNEL_SRC)/../${EXYNOS_BASE_DIR}/external-modules/bsp/debug/6.6_fvc/include
+KCFLAGS += -I$(KERNEL_SRC)/../external-modules/bsp/debug/6.6_fvc/include
 
-EXTRA_SYMBOLS += $(O)/../${EXYNOS_BASE_DIR}/external-modules/bsp/debug/6.6_fvc/Module.symvers
+EXTRA_SYMBOLS += $(O)/../external-modules/bsp/debug/6.6_fvc/Module.symvers
 

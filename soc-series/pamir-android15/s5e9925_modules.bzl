@@ -231,14 +231,14 @@ def define_s5e9925_soc_module(variant):
     kernel_module(
         name = "s5e9925_soc_module.{}".format(variant),
         srcs = [
-            "//exynos/soc-series/pamir-android15:exynos.soc_sources",
+            "//soc-series/pamir-android15:exynos.soc_sources",
         ],
         outs = MODULE_OUTS,
-        kernel_build = "//exynos/soc-series/common:exynos_kernel_build",
+        kernel_build = "//soc-series/common:exynos_kernel_build",
         visibility = [
-            "//exynos/device:__subpackages__",
-            "//exynos/soc-series:__subpackages__",
-            "//exynos/external-modules:__subpackages__",
+            "//device:__subpackages__",
+            "//soc-series:__subpackages__",
+            "//external-modules:__subpackages__",
         ],
     )
 

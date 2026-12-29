@@ -2,4 +2,4 @@ fs_type=erofs
 use_dynamic_partition_size=true
 partition_name=vendor_dlkm
 mount_point=vendor_dlkm
-selinux_fc=exynos/soc-series/common/impl/file_contexts
+selinux_fc=soc-series/common/impl/file_contexts

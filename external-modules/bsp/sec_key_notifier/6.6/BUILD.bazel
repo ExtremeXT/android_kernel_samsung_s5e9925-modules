@@ -32,7 +32,7 @@ kernel_module(
         "sec_key_notifier.h",
     ],
     outs = ["sec_key_notifier.ko"],
-    kernel_build = "//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build = "//soc-series/common:exynos_kernel_build",
     visibility = [
         "//exynos:__subpackages__",
     ],

@@ -16,9 +16,9 @@ load("@bazel_skylib//rules:common_settings.bzl", "bool_flag")
 
 package(
     default_visibility = [
-        "//exynos/device:__subpackages__",
-        "//exynos/soc-series:__subpackages__",
-        "//exynos/external-modules:__subpackages__",
+        "//device:__subpackages__",
+        "//soc-series:__subpackages__",
+        "//external-modules:__subpackages__",
     ],
 )
 

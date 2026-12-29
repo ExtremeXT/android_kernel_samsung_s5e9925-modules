@@ -1,4 +1,4 @@
-EXYNOS_BASE_DIR="exynos"
+EXYNOS_BASE_DIR="."
 EXYNOS_SERIES="pamir-android15"
 EXYNOS_SOC="s5e9925"
 KERNEL_DIR="common"
@@ -7,7 +7,7 @@ KERNEL_DIR="common"
 . ${ROOT_DIR}/${KERNEL_DIR}/build.config.aarch64
 . ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki
 
-EXYNOS_SOC_DIR=${EXYNOS_BASE_DIR}/soc-series/${EXYNOS_SERIES}
+EXYNOS_SOC_DIR=soc-series/${EXYNOS_SERIES}
 
 DTC_FLAGS="-@"
 DTC_INCLUDE="${ROOT_DIR}/${EXYNOS_SOC_DIR}/include/dtc "

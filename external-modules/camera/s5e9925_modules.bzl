@@ -20,24 +20,24 @@ def define_s5e9925_soc_module():
         name = "s5e9925_camera_user",
         srcs = [
             ":camera_src",
-            "//exynos/soc-series/common:exynos_soc_header",
+            "//soc-series/common:exynos_soc_header",
         ],
         outs = module_outs,
-        kernel_build = "//exynos/soc-series/common:exynos_kernel_build",
-        visibility = [ "//exynos/device:__subpackages__", ],
-        deps = [ "//exynos/soc-series/common:exynos_soc_module" ],
+        kernel_build = "//soc-series/common:exynos_kernel_build",
+        visibility = [ "//device:__subpackages__", ],
+        deps = [ "//soc-series/common:exynos_soc_module" ],
     )
 
     kernel_module(
         name = "s5e9925_camera",
         srcs = [
             ":camera_src",
-            "//exynos/soc-series/common:exynos_soc_header",
+            "//soc-series/common:exynos_soc_header",
         ],
         outs = module_outs,
-        kernel_build = "//exynos/soc-series/common:exynos_kernel_build",
-        visibility = [ "//exynos/device:__subpackages__", ],
-        deps = [ "//exynos/soc-series/common:exynos_soc_module" ],
+        kernel_build = "//soc-series/common:exynos_kernel_build",
+        visibility = [ "//device:__subpackages__", ],
+        deps = [ "//soc-series/common:exynos_soc_module" ],
     )
 
 def register_s5e9925_soc_module():

@@ -16,9 +16,9 @@ load(
     "merged_kernel_uapi_headers",
 )
 load("//build/kernel/kleaf:hermetic_tools.bzl", "hermetic_genrule")
-load("//exynos/soc-series/common/impl:vendor_ramdisk.bzl", "create_vendor_ramdisk")
-load("//exynos/soc-series/common/impl:dtbo_cfg.bzl", "dtbo_cfg")
-load("//exynos/soc-series/common/impl:check_module_list.bzl", "check_module_list")
+load("//soc-series/common/impl:vendor_ramdisk.bzl", "create_vendor_ramdisk")
+load("//soc-series/common/impl:dtbo_cfg.bzl", "dtbo_cfg")
+load("//soc-series/common/impl:check_module_list.bzl", "check_module_list")
 load(":modules.bzl",
     "get_common_kernel_modules_list",
     "get_all_vendor_boot_modules_list",
@@ -28,19 +28,19 @@ load(":modules.bzl",
     "get_all_vendor_dlkm_modules_list",
     "get_all_kunit_test_list",
 )
-load("//exynos/soc-series/common/impl:create_blocklist.bzl", "create_blocklist")
+load("//soc-series/common/impl:create_blocklist.bzl", "create_blocklist")
 
 package(
     default_visibility = [
-        "//exynos/soc-series:__subpackages__",
+        "//soc-series:__subpackages__",
     ],
 )
 
 __soc_dtbs = [
-    "//exynos/device/univ/universal9925:universal9925/s5e9925-universal9925_rev00.dtbo",
-    "//exynos/device/univ/universal9925:universal9925/s5e9925-universal9925_rev17.dtbo",
-    "//exynos/device/univ/universal9925:universal9925/s5e9925-universal9925_rev1b.dtbo",
-    "//exynos/device/univ/universal9925:universal9925/exynos-base-dts/s5e9925.dtb",
+    "//device/univ/universal9925:universal9925/s5e9925-universal9925_rev00.dtbo",
+    "//device/univ/universal9925:universal9925/s5e9925-universal9925_rev17.dtbo",
+    "//device/univ/universal9925:universal9925/s5e9925-universal9925_rev1b.dtbo",
+    "//device/univ/universal9925:universal9925/exynos-base-dts/s5e9925.dtb",
 ]
 
 __make_goals = [
@@ -52,9 +52,9 @@ write_file(
     name = "vendor_kunit_modules_list",
     out = "vendor_kunit_modules.universal9925",
     content = select({
-        "//exynos/soc-series/common:eng_build": get_all_kunit_test_list("eng"),
-        "//exynos/soc-series/common:userdebug_build": get_all_kunit_test_list("userdebug"),
-        "//exynos/soc-series/common:user_build": get_all_kunit_test_list("user"),
+        "//soc-series/common:eng_build": get_all_kunit_test_list("eng"),
+        "//soc-series/common:userdebug_build": get_all_kunit_test_list("userdebug"),
+        "//soc-series/common:user_build": get_all_kunit_test_list("user"),
     })
 )
 
@@ -62,9 +62,9 @@ write_file(
     name = "vendor_dlkm_modules_list",
     out = "vendor_dlkm_modules.universal9925",
     content = select({
-        "//exynos/soc-series/common:eng_build": get_all_vendor_dlkm_modules_list("eng"),
-        "//exynos/soc-series/common:userdebug_build": get_all_vendor_dlkm_modules_list("userdebug"),
-        "//exynos/soc-series/common:user_build": get_all_vendor_dlkm_modules_list("user"),
+        "//soc-series/common:eng_build": get_all_vendor_dlkm_modules_list("eng"),
+        "//soc-series/common:userdebug_build": get_all_vendor_dlkm_modules_list("userdebug"),
+        "//soc-series/common:user_build": get_all_vendor_dlkm_modules_list("user"),
     })
 )
 
@@ -110,15 +110,15 @@ kernel_build(
     ) + [
         # keep sorted
         "//common:common_kernel_sources",
-        "//exynos/soc-series/pamir-android15:exynos.soc_kconfig",
-        "//exynos/soc-series/pamir-android15:exynos.soc_fragment",
-        "//exynos/soc-series/pamir-android15:build.config.s5e9925_v",
-        "//exynos/soc-series/pamir-android15:exynos.dt-bindings",
-        "//exynos/device/univ/universal9925:exynos.universal9925_kconfig",
-        "//exynos/external-modules/sgpu:sgpu.kconfig",
+        "//soc-series/pamir-android15:exynos.soc_kconfig",
+        "//soc-series/pamir-android15:exynos.soc_fragment",
+        "//soc-series/pamir-android15:build.config.s5e9925_v",
+        "//soc-series/pamir-android15:exynos.dt-bindings",
+        "//device/univ/universal9925:exynos.universal9925_kconfig",
+        "//external-modules/sgpu:sgpu.kconfig",
     ],
     kmi_symbol_list = select({
-        "//exynos/soc-series/common:abi_update": "//common:android/abi_gki_aarch64_exynos",
+        "//soc-series/common:abi_update": "//common:android/abi_gki_aarch64_exynos",
         "//conditions:default": None,
     }),
     trim_nonlisted_kmi = False,
@@ -135,16 +135,16 @@ kernel_build(
     ],
     kconfig_ext = ":Kconfig.ext",
     build_config = ":build.config.universal9925_v",
-    dtstree = "//exynos/device/univ/universal9925/arch/arm64/boot/dts:universal9925_dt",
+    dtstree = "//device/univ/universal9925/arch/arm64/boot/dts:universal9925_dt",
     # in-tree kernel modules
     module_outs = get_common_kernel_modules_list(),
     collect_unstripped_modules = True,
     strip_modules = True,
     make_goals = __make_goals,
     defconfig_fragments = select({
-        "//exynos/soc-series/common:eng_build": [ ":arch/arm64/configs/eng.fragment"],
-        "//exynos/soc-series/common:userdebug_build": [ ":arch/arm64/configs/userdebug.fragment"],
-        "//exynos/soc-series/common:user_build": [ ":arch/arm64/configs/user.fragment"],
+        "//soc-series/common:eng_build": [ ":arch/arm64/configs/eng.fragment"],
+        "//soc-series/common:userdebug_build": [ ":arch/arm64/configs/userdebug.fragment"],
+        "//soc-series/common:user_build": [ ":arch/arm64/configs/user.fragment"],
     }),
 )
 
@@ -172,7 +172,7 @@ filegroup(
         ],
     ),
     visibility = [
-        "//exynos/device:__subpackages__",
+        "//device:__subpackages__",
     ],
 )
 
@@ -185,30 +185,30 @@ filegroup(
         "Kconfig.ext_modules",
     ],
     visibility = [
-        "//exynos/device:__subpackages__",
+        "//device:__subpackages__",
     ],
 )
 
 alias(
     name = "universal9925_module",
     actual = select({
-        "//exynos/soc-series/common:eng_build": ":universal9925_module.eng",
-        "//exynos/soc-series/common:userdebug_build": ":universal9925_module.userdebug",
-        "//exynos/soc-series/common:user_build": ":universal9925_module.user",
+        "//soc-series/common:eng_build": ":universal9925_module.eng",
+        "//soc-series/common:userdebug_build": ":universal9925_module.userdebug",
+        "//soc-series/common:user_build": ":universal9925_module.user",
     }),
 )
 
 alias(
 	name = "sgpu_modules",
 	actual = select({
-		"//conditions:default": "//exynos/external-modules/sgpu:sgpu",
+		"//conditions:default": "//external-modules/sgpu:sgpu",
 	}),
 )
 
 kernel_module_group(
     name = "universal9925_ext_modules",
     srcs = [
-        "//exynos/soc-series/common:exynos_soc_module",
+        "//soc-series/common:exynos_soc_module",
         ":sgpu_modules",
         ":universal9925_module",
     ],
@@ -216,7 +216,7 @@ kernel_module_group(
 
 kernel_modules_install(
     name = "universal9925_modules_install",
-    kernel_build = "//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build = "//soc-series/common:exynos_kernel_build",
     kernel_modules = [":universal9925_ext_modules"],
     outs = ["modules.dep", "modules.alias"],
 )
@@ -232,13 +232,13 @@ check_module_list(
 
 merged_kernel_uapi_headers(
     name = "universal9925_merged_uapi_headers",
-    kernel_build = "//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build = "//soc-series/common:exynos_kernel_build",
     kernel_modules = [":universal9925_ext_modules"],
 )
 
 kernel_unstripped_modules_archive(
     name = "universal9925_module_symbols",
-    kernel_build = "//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build = "//soc-series/common:exynos_kernel_build",
     kernel_modules = [":universal9925_ext_modules"],
 )
 
@@ -246,9 +246,9 @@ write_file(
     name = "vendor_boot_modules_list",
     out = "vendor_boot.modules.universal9925",
     content = select({
-        "//exynos/soc-series/common:eng_build": get_all_vendor_boot_modules_list("eng"),
-        "//exynos/soc-series/common:userdebug_build": get_all_vendor_boot_modules_list("userdebug"),
-        "//exynos/soc-series/common:user_build": get_all_vendor_boot_modules_list("user"),
+        "//soc-series/common:eng_build": get_all_vendor_boot_modules_list("eng"),
+        "//soc-series/common:userdebug_build": get_all_vendor_boot_modules_list("userdebug"),
+        "//soc-series/common:user_build": get_all_vendor_boot_modules_list("user"),
     })
 )
 
@@ -274,7 +274,7 @@ kernel_images(
     build_initramfs = True,
     build_boot = True,
     build_vendor_boot = True,
-    kernel_build = "//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build = "//soc-series/common:exynos_kernel_build",
     kernel_modules_install = "universal9925_modules_install",
     base_kernel_images = "//common:kernel_aarch64_images",
     vendor_ramdisk_binaries = [
@@ -294,7 +294,7 @@ kernel_images(
     vendor_dlkm_modules_blocklist = ":universal9925_vendor_dlkm_modules_blocklist",
     vendor_dlkm_props = ":vendor_dlkm_props",
     deps = [
-        "//exynos/soc-series/common/impl:file_contexts",
+        "//soc-series/common/impl:file_contexts",
     ],
 )
 

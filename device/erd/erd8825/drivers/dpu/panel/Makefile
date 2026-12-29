@@ -11,8 +11,8 @@ ccflags-y := -I$(DPU_INCLUDE_PATH) \
              -I$(DPU_INCLUDE_PATH)/mcd_cal \
              -I$(DPU_INCLUDE_PATH)/exynos_p2 \
              -I$(DPU_INCLUDE_PATH)/exynos_p2/cal_py \
-             -I${ROOT_DIR}/exynos/device/erd/erd8825/drivers/gpu/drm/samsung/panel \
-             -I${ROOT_DIR}/exynos/device/erd/erd8825/include
+             -I${ROOT_DIR}/device/erd/erd8825/drivers/gpu/drm/samsung/panel \
+             -I${ROOT_DIR}/device/erd/erd8825/include
 
 subdir-ccflags-y := $(ccflags-y)
 

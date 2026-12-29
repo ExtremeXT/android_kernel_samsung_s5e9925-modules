@@ -15,12 +15,12 @@ ddk_module(
       "sec_bootstat.h",
     ],
     out = "sec_bootstat.ko",
-    kernel_build = "//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build = "//soc-series/common:exynos_kernel_build",
     deps = [
         "//common:all_headers_aarch64",
-        "//exynos/external-modules/bsp/class:sec_class",
-        "//exynos/soc-series/common/drivers/soc/samsung/exynos/debug:dss",
-        "//exynos/soc-series/common:exynos_soc_ddk_header",
+        "//external-modules/bsp/class:sec_class",
+        "//soc-series/common/drivers/soc/samsung/exynos/debug:dss",
+        "//soc-series/common:exynos_soc_ddk_header",
     ],
 )
 

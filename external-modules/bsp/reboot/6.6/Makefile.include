@@ -3,7 +3,7 @@
 # This file should be included by external modules that need to link to this
 # project.
 
-KCFLAGS += -I$(KERNEL_SRC)/../${EXYNOS_BASE_DIR}/external-modules/bsp/reboot/6.6
+KCFLAGS += -I$(KERNEL_SRC)/../external-modules/bsp/reboot/6.6
 
-EXTRA_SYMBOLS += $(O)/../${EXYNOS_BASE_DIR}/external-modules/bsp/reboot/6.6/Module.symvers
+EXTRA_SYMBOLS += $(O)/../external-modules/bsp/reboot/6.6/Module.symvers
 

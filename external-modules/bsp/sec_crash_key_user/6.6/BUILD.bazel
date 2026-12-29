@@ -13,13 +13,13 @@ kernel_module(
         "Makefile",
         "Kbuild",
         "sec_crash_key_user.c",
-        "//exynos/external-modules/bsp/sec_key_notifier/6.6:sec_key_notifier_fvc_headers",
+        "//external-modules/bsp/sec_key_notifier/6.6:sec_key_notifier_fvc_headers",
     ],
     outs = ["sec_crash_key_user.ko"],
     deps = [
-        "//exynos/external-modules/bsp/sec_key_notifier/6.6:sec_key_notifier_fvc",
+        "//external-modules/bsp/sec_key_notifier/6.6:sec_key_notifier_fvc",
     ],
-    kernel_build = "//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build = "//soc-series/common:exynos_kernel_build",
     visibility = [
         "//exynos:__subpackages__",
     ],

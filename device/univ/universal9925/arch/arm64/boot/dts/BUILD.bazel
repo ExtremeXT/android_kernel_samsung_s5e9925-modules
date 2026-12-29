@@ -12,7 +12,7 @@ filegroup(
         ],
     ),
     visibility = [
-        "//exynos/device:__subpackages__",
+        "//device:__subpackages__",
     ],
 )
 
@@ -24,10 +24,10 @@ kernel_dtstree(
             "exynos-base-dts/Makefile",
     ]) + [
         "universal9925_dt_sources",
-        "//exynos/soc-series/pamir-android15:exynos.dt-bindings",
+        "//soc-series/pamir-android15:exynos.dt-bindings",
     ],
     visibility = [
-        "//exynos/device/univ/universal9925:__pkg__",
+        "//device/univ/universal9925:__pkg__",
     ],
 )
 

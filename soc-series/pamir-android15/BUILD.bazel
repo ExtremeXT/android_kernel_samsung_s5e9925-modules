@@ -10,8 +10,8 @@ load(":s5e9925_modules.bzl", "register_s5e9925_soc_module")
 
 package(
     default_visibility = [
-        "//exynos/device:__subpackages__",
-        "//exynos/soc-series:__subpackages__",
+        "//device:__subpackages__",
+        "//soc-series:__subpackages__",
     ],
 )
 
@@ -23,7 +23,7 @@ filegroup(
         "Kconfig.ext",
     ],
     visibility = [
-        "//exynos/device:__subpackages__",
+        "//device:__subpackages__",
     ],
 )
 
@@ -34,7 +34,7 @@ filegroup(
         "include/dtc/**",
     ]),
     visibility = [
-        "//exynos/device:__subpackages__",
+        "//device:__subpackages__",
     ],
 )
 
@@ -51,7 +51,7 @@ filegroup(
         ],
     ),
     visibility = [
-        "//exynos/device:__subpackages__",
+        "//device:__subpackages__",
     ],
 )
 
@@ -64,8 +64,8 @@ filegroup(
         "Makefile.include",
     ]),
     visibility = [
-        "//exynos/device:__subpackages__",
-        "//exynos/external-modules:__subpackages__",
+        "//device:__subpackages__",
+        "//external-modules:__subpackages__",
     ],
 )
 
@@ -75,7 +75,7 @@ filegroup(
         "arch/**/configs/*.fragment",
     ]),
     visibility = [
-        "//exynos/device:__subpackages__",
+        "//device:__subpackages__",
     ],
 )
 exports_files([

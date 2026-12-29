@@ -17,9 +17,9 @@ load(
     "merged_kernel_uapi_headers",
 )
 load("//build/kernel/kleaf:hermetic_tools.bzl", "hermetic_genrule")
-load("//exynos/soc-series/common/impl:vendor_ramdisk.bzl", "create_vendor_ramdisk")
-load("//exynos/soc-series/common/impl:dtbo_cfg.bzl", "dtbo_cfg")
-load("//exynos/soc-series/common/impl:check_module_list.bzl", "check_module_list")
+load("//soc-series/common/impl:vendor_ramdisk.bzl", "create_vendor_ramdisk")
+load("//soc-series/common/impl:dtbo_cfg.bzl", "dtbo_cfg")
+load("//soc-series/common/impl:check_module_list.bzl", "check_module_list")
 load(":modules.bzl",
     "get_common_kernel_modules_list",
     "get_all_vendor_boot_modules_list",
@@ -29,12 +29,12 @@ load(":modules.bzl",
     "get_all_vendor_dlkm_modules_list",
     "get_all_kunit_test_list",
 )
-load("//exynos/soc-series/common/impl:create_blocklist.bzl", "create_blocklist")
+load("//soc-series/common/impl:create_blocklist.bzl", "create_blocklist")
 load(":lego.bzl", "lego_module_list", "lego_dtbo_list", "lego_model")
 
 package(
     default_visibility = [
-        "//exynos/soc-series:__subpackages__",
+        "//soc-series:__subpackages__",
     ],
 )
 
@@ -53,9 +53,9 @@ write_file(
     name = "vendor_kunit_modules_list",
     out = "vendor_kunit_modules.erd8825",
     content = select({
-        "//exynos/soc-series/common:eng_build": get_all_kunit_test_list("eng"),
-        "//exynos/soc-series/common:userdebug_build": get_all_kunit_test_list("userdebug"),
-        "//exynos/soc-series/common:user_build": get_all_kunit_test_list("user"),
+        "//soc-series/common:eng_build": get_all_kunit_test_list("eng"),
+        "//soc-series/common:userdebug_build": get_all_kunit_test_list("userdebug"),
+        "//soc-series/common:user_build": get_all_kunit_test_list("user"),
     })
 )
 
@@ -63,9 +63,9 @@ write_file(
     name = "vendor_dlkm_modules_list",
     out = "vendor_dlkm_modules.erd8825",
     content = select({
-        "//exynos/soc-series/common:eng_build": get_all_vendor_dlkm_modules_list("eng"),
-        "//exynos/soc-series/common:userdebug_build": get_all_vendor_dlkm_modules_list("userdebug"),
-        "//exynos/soc-series/common:user_build": get_all_vendor_dlkm_modules_list("user"),
+        "//soc-series/common:eng_build": get_all_vendor_dlkm_modules_list("eng"),
+        "//soc-series/common:userdebug_build": get_all_vendor_dlkm_modules_list("userdebug"),
+        "//soc-series/common:user_build": get_all_vendor_dlkm_modules_list("user"),
     })
 )
 
@@ -111,19 +111,19 @@ kernel_build(
     ) + [
         # keep sorted
         "//common:common_kernel_sources",
-        "//exynos/soc-series/papaya-android15:exynos.soc_kconfig",
-        "//exynos/soc-series/papaya-android15:exynos.soc_fragment",
-        "//exynos/soc-series/papaya-android15:build.config.s5e8825_v",
-        "//exynos/soc-series/papaya-android15:exynos.dt-bindings",
-        "//exynos/device/erd/erd8825:exynos.erd8825_kconfig",
-        "//exynos/external-modules/camera:camera.kconfig",
-        "//exynos/external-modules/bsp/class:sec_class_fvc.kconfig",
-        "//exynos/external-modules/bsp/reboot/6.6:sec_reboot_fvc.kconfig",
-        "//exynos/external-modules/bsp/factory/src:bsp_factory.kconfig",
-        "//exynos/external-modules/bsp/debug/6.6_fvc:sec_debug.kconfig",
+        "//soc-series/papaya-android15:exynos.soc_kconfig",
+        "//soc-series/papaya-android15:exynos.soc_fragment",
+        "//soc-series/papaya-android15:build.config.s5e8825_v",
+        "//soc-series/papaya-android15:exynos.dt-bindings",
+        "//device/erd/erd8825:exynos.erd8825_kconfig",
+        "//external-modules/camera:camera.kconfig",
+        "//external-modules/bsp/class:sec_class_fvc.kconfig",
+        "//external-modules/bsp/reboot/6.6:sec_reboot_fvc.kconfig",
+        "//external-modules/bsp/factory/src:bsp_factory.kconfig",
+        "//external-modules/bsp/debug/6.6_fvc:sec_debug.kconfig",
     ],
     kmi_symbol_list = select({
-        "//exynos/soc-series/common:abi_update": "//common:android/abi_gki_aarch64_exynos",
+        "//soc-series/common:abi_update": "//common:android/abi_gki_aarch64_exynos",
         "//conditions:default": None,
     }),
     trim_nonlisted_kmi = False,
@@ -139,16 +139,16 @@ kernel_build(
     ],
     kconfig_ext = ":Kconfig.ext",
     build_config = ":build.config.erd8825_v",
-    dtstree = "//exynos/device/erd/erd8825/arch/arm64/boot/dts:erd8825_dt",
+    dtstree = "//device/erd/erd8825/arch/arm64/boot/dts:erd8825_dt",
     # in-tree kernel modules
     module_outs = get_common_kernel_modules_list(),
     collect_unstripped_modules = True,
     strip_modules = True,
     make_goals = __make_goals,
     defconfig_fragments = select({
-        "//exynos/soc-series/common:eng_build": [ ":arch/arm64/configs/eng.fragment"],
-        "//exynos/soc-series/common:userdebug_build": [ ":arch/arm64/configs/userdebug.fragment"],
-        "//exynos/soc-series/common:user_build": [ ":arch/arm64/configs/user.fragment"],
+        "//soc-series/common:eng_build": [ ":arch/arm64/configs/eng.fragment"],
+        "//soc-series/common:userdebug_build": [ ":arch/arm64/configs/userdebug.fragment"],
+        "//soc-series/common:user_build": [ ":arch/arm64/configs/user.fragment"],
     })
 )
 
@@ -176,8 +176,8 @@ filegroup(
         ],
     ),
     visibility = [
-        "//exynos/device:__subpackages__",
-        "//exynos/soc-series:__subpackages__",
+        "//device:__subpackages__",
+        "//soc-series:__subpackages__",
     ],
 )
 
@@ -190,48 +190,48 @@ filegroup(
         "Kconfig.ext_modules",
     ],
     visibility = [
-        "//exynos/device:__subpackages__",
+        "//device:__subpackages__",
     ],
 )
 
 alias(
     name = "erd8825_module",
     actual = select({
-        "//exynos/soc-series/common:eng_build": ":erd8825_module.eng",
-        "//exynos/soc-series/common:userdebug_build": ":erd8825_module.userdebug",
-        "//exynos/soc-series/common:user_build": ":erd8825_module.user",
-        "//exynos/soc-series/common:user_fac_build": ":erd8825_module.user.fac",
+        "//soc-series/common:eng_build": ":erd8825_module.eng",
+        "//soc-series/common:userdebug_build": ":erd8825_module.userdebug",
+        "//soc-series/common:user_build": ":erd8825_module.user",
+        "//soc-series/common:user_fac_build": ":erd8825_module.user.fac",
     }),
 )
 
 alias(
     name = "camera_modules",
     actual = select({
-        "//exynos/soc-series/common:user_build":
-        "//exynos/external-modules/camera:s5e8825_camera_user",
-        "//conditions:default":"//exynos/external-modules/camera:s5e8825_camera",
+        "//soc-series/common:user_build":
+        "//external-modules/camera:s5e8825_camera_user",
+        "//conditions:default":"//external-modules/camera:s5e8825_camera",
     }),
 )
 
 kernel_module_group(
     name = "erd8825_ext_modules",
     srcs = [
-        "//exynos/soc-series/common:exynos_soc_module",
+        "//soc-series/common:exynos_soc_module",
         ":erd8825_module",
         ":camera_modules",
-        "//exynos/external-modules/bsp/class:sec_class_fvc",
-        "//exynos/external-modules/bsp/reboot/6.6:sec_reboot_fvc",
-        "//exynos/external-modules/bsp/sec_bootstat/6.6:sec_bootstat_fvc",
-        "//exynos/external-modules/bsp/sec_key_notifier/6.6:sec_key_notifier_fvc",
-        "//exynos/external-modules/bsp/sec_crash_key_user/6.6:sec_crash_key_user_fvc",
-        "//exynos/external-modules/bsp/sec_hard_reset_hook/6.6:sec_hard_reset_hook_fvc",
-        "//exynos/external-modules/bsp/debug/6.6_fvc:sec_debug_modules",
+        "//external-modules/bsp/class:sec_class_fvc",
+        "//external-modules/bsp/reboot/6.6:sec_reboot_fvc",
+        "//external-modules/bsp/sec_bootstat/6.6:sec_bootstat_fvc",
+        "//external-modules/bsp/sec_key_notifier/6.6:sec_key_notifier_fvc",
+        "//external-modules/bsp/sec_crash_key_user/6.6:sec_crash_key_user_fvc",
+        "//external-modules/bsp/sec_hard_reset_hook/6.6:sec_hard_reset_hook_fvc",
+        "//external-modules/bsp/debug/6.6_fvc:sec_debug_modules",
     ],
 )
 
 kernel_modules_install(
     name = "erd8825_modules_install",
-    kernel_build = "//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build = "//soc-series/common:exynos_kernel_build",
     kernel_modules = [":erd8825_ext_modules"],
     outs = ["modules.dep", "modules.alias"],
 )
@@ -246,13 +246,13 @@ check_module_list(
 
 merged_kernel_uapi_headers(
     name = "erd8825_merged_uapi_headers",
-    kernel_build = "//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build = "//soc-series/common:exynos_kernel_build",
     kernel_modules = [":erd8825_ext_modules"],
 )
 
 kernel_unstripped_modules_archive(
     name = "erd8825_module_symbols",
-    kernel_build = "//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build = "//soc-series/common:exynos_kernel_build",
     kernel_modules = [":erd8825_ext_modules"],
 )
 
@@ -260,10 +260,10 @@ write_file(
     name = "vendor_boot_modules_list",
     out = "vendor_boot.modules.erd8825",
     content = select({
-        "//exynos/soc-series/common:eng_build": get_all_vendor_boot_modules_list("eng"),
-        "//exynos/soc-series/common:userdebug_build": get_all_vendor_boot_modules_list("userdebug"),
-        "//exynos/soc-series/common:user_build": get_all_vendor_boot_modules_list("user"),
-        "//exynos/soc-series/common:user_fac_build": get_all_vendor_boot_modules_list("user.fac"),
+        "//soc-series/common:eng_build": get_all_vendor_boot_modules_list("eng"),
+        "//soc-series/common:userdebug_build": get_all_vendor_boot_modules_list("userdebug"),
+        "//soc-series/common:user_build": get_all_vendor_boot_modules_list("user"),
+        "//soc-series/common:user_fac_build": get_all_vendor_boot_modules_list("user.fac"),
     })
 )
 
@@ -293,7 +293,7 @@ kernel_images(
     build_vendor_boot = True,
     build_dtbo = True,
     dtbo_srcs = __soc_dtbs,
-    kernel_build = "//exynos/soc-series/common:exynos_kernel_build",
+    kernel_build = "//soc-series/common:exynos_kernel_build",
     kernel_modules_install = "erd8825_modules_install",
     base_kernel_images = "//common:kernel_aarch64_images",
     vendor_ramdisk_binaries = [
@@ -313,7 +313,7 @@ kernel_images(
     vendor_dlkm_modules_blocklist = ":erd8825_vendor_dlkm_modules_blocklist",
     vendor_dlkm_props = ":vendor_dlkm_props",
     deps = [
-        "//exynos/soc-series/common/impl:file_contexts",
+        "//soc-series/common/impl:file_contexts",
     ],
 )
 

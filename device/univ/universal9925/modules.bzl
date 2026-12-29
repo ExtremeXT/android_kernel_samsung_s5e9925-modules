@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0
 # Copyright (C) 2022 The Android Open Source Project
 load("//build/kernel/kleaf:kernel.bzl", "kernel_module")
-load("//exynos/soc-series/pamir-android15:s5e9925_modules.bzl",
+load("//soc-series/pamir-android15:s5e9925_modules.bzl",
     "get_soc_vendor_boot_modules_list",
     "get_soc_vendor_dlkm_modules_list",
     "get_soc_vendor_dlkm_blocklist",
@@ -187,14 +187,14 @@ def define_univ9925_module(variant = None):
             name = "universal9925_module.{}".format(variant),
              srcs = [
                 ":exynos.universal9925_sources",
-		"//exynos/soc-series/common:exynos_soc_header",
+		"//soc-series/common:exynos_soc_header",
             ],
             outs = MODULE_OUTS,
-            kernel_build = "//exynos/soc-series/common:exynos_kernel_build",
+            kernel_build = "//soc-series/common:exynos_kernel_build",
             visibility = [
-                "//exynos/device:__subpackages__",
+                "//device:__subpackages__",
             ],
-	    deps = ["//exynos/soc-series/common:exynos_soc_module"],
+	    deps = ["//soc-series/common:exynos_soc_module"],
         )
 
 def register_univ9925_module():

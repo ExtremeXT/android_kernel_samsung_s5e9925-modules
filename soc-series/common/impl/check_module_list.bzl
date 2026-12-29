@@ -99,7 +99,7 @@ check_module_list = rule(
     doc = "Check whether the modules are in the appropriate location (vendor_boot, vendor_dlkm).",
     attrs =  {
         "_modules_graph": attr.label(
-            default = "//exynos/soc-series/common/impl:create_modules_graph",
+            default = "//soc-series/common/impl:create_modules_graph",
             executable = True,
             cfg = "exec",
         ),

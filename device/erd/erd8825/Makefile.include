@@ -3,6 +3,6 @@
 # This file should be included by external modules that need to link to this
 # project.
 
-KCFLAGS += -I$(KERNEL_SRC)/../exynos/device/erd/erd8825/include
+KCFLAGS += -I$(KERNEL_SRC)/../device/erd/erd8825/include
 
-EXTRA_SYMBOLS += $(O)/../exynos/device/erd/erd8825/Module.symvers
+EXTRA_SYMBOLS += $(O)/../device/erd/erd8825/Module.symvers
