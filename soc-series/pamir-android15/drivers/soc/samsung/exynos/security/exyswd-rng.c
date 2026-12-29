@@ -252,4 +252,3 @@ module_exit(exyswd_rng_exit);
 MODULE_DESCRIPTION("EXYNOS H/W Random Number Generator driver");
 MODULE_AUTHOR("Jiye Min <jiye.min@samsung.com>");
 MODULE_LICENSE("GPL");
-
