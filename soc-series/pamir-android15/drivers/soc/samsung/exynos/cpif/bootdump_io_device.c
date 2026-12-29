@@ -101,9 +101,14 @@ static unsigned int bootdump_poll(struct file *filp, struct poll_table_struct *w
 	switch (mc->phone_state) {
 	case STATE_BOOTING:
 	case STATE_ONLINE:
-		if (!skb_queue_empty(rxq))
-			return POLLIN | POLLRDNORM;
+		if (!mc->sim_state.changed) {
+			if (!skb_queue_empty(rxq))
+				return POLLIN | POLLRDNORM;
+			else /* wq is waken up without rx, return for wait */
+				return 0;
+		}
 		break;
+		/* fall through, if sim_state has been changed */
 	case STATE_CRASH_EXIT:
 	case STATE_CRASH_RESET:
 	case STATE_NV_REBUILDING:
