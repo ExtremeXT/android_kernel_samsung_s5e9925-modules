@@ -153,6 +153,7 @@ _VENDOR_DLKM_MODULE_LIST = [
     "drivers/soc/samsung/exynos/gnssif/gnss_mbox.ko",
     "drivers/soc/samsung/exynos/gnssif/gnssif.ko",
     "drivers/soc/samsung/exynos/exynos-ppmpu.ko",
+    "drivers/block/zram/vendor_zram.ko",
 ]
 
 _VENDOR_DLKM_BOOT_COMPLETE_MODULE_LIST = [
@@ -161,6 +162,7 @@ _VENDOR_DLKM_BOOT_COMPLETE_MODULE_LIST = [
 
 _SYSTEM_DLKM_BLOCKLIST = [
     "kernel/drivers/ptp/ptp_kvm.ko",
+    "drivers/block/zram/zram.ko",
 ]
 
 _VENDOR_DLKM_BLOCKLIST = [

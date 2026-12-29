@@ -9,6 +9,7 @@ config SOC_S5E9925
 	  Support Samsung SOC S5E9925.
 
 source "$(KCONFIG_EXT_SOC_PREFIX)drivers/bts/Kconfig"
+source "$(KCONFIG_EXT_SOC_PREFIX)drivers/block/zram/Kconfig"
 source "$(KCONFIG_EXT_SOC_PREFIX)drivers/clk/samsung/Kconfig"
 source "$(KCONFIG_EXT_SOC_PREFIX)drivers/clocksources/Kconfig"
 source "$(KCONFIG_EXT_SOC_PREFIX)drivers/cpufreq/Kconfig"

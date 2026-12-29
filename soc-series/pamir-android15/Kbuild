@@ -4,6 +4,7 @@ subdir-ccflags-y += \
                 -I$(srctree)/$(src)/include \
                 -I$(srctree)/$(src)/include/uapi \
 
+obj-y += drivers/block/zram/
 obj-y += drivers/bts/
 obj-y += drivers/clk/samsung/
 obj-y += drivers/clocksources/
