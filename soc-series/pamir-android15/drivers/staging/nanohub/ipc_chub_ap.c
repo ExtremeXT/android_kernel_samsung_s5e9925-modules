@@ -25,6 +25,7 @@ u32 ipc_get_chub_mem_size(void)
 
 	return ipc->ipc_addr[IPC_REG_DUMP].size;
 }
+EXPORT_SYMBOL(ipc_get_chub_mem_size);
 
 void ipc_set_chub_clk(u32 clk)
 {
