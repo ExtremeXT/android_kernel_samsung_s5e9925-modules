@@ -14,10 +14,8 @@
 #include <linux/of_address.h>
 #include <linux/clk.h>
 #include <linux/delay.h>
-#include "ufs-cal-if.h"
-#include "ufs-vs-mmio.h"
-#include "ufs-vs-regs.h"
 #include <ufs/ufshcd.h>
+#include "ufshcd-crypto.h"
 #include <ufs/ufshci.h>
 #include <ufs/unipro.h>
 #include "ufshcd-pltfrm.h"
@@ -27,7 +25,9 @@
 #include <linux/regmap.h>
 #include <linux/spinlock.h>
 #include <linux/bitfield.h>
+#if IS_ENABLED(CONFIG_EXYNOS_CPUPM)
 #include <soc/samsung/exynos/exynos-soc.h>
+#endif
 #include <scsi/scsi.h>
 #include <trace/hooks/ufshcd.h>
 #if IS_ENABLED(CONFIG_EXYNOS_PMU_IF)
@@ -44,7 +44,9 @@
 #include <scsi/scsi_cmnd.h>
 /* Performance */
 #include "ufs-exynos-perf.h"
-#include "ufs-exynos-gear.h"
+#if IS_ENABLED(CONFIG_SEC_UFS_FEATURE)
+#include "ufs-sec-feature.h"
+#endif
 
 #define LDO_DISCHARGE_GUARANTEE	15
 #define IS_C_STATE_ON(h) ((h)->c_state == C_ON)
@@ -251,9 +253,11 @@ static void exynos_ufs_dump_debug_info(struct ufs_hba *hba)
 	/* finish cs */
 	clear_bit(EXYNOS_UFS_BIT_DBG_DUMP, &ufs->flag);
 out:
+#if !IS_ENABLED(CONFIG_SAMSUNG_PRODUCT_SHIP)
 #ifndef CONFIG_SCSI_UFS_EXYNOS_BLOCK_WDT_RST
 	if (hba->saved_err & SYSTEM_BUS_FATAL_ERROR)
 		dbg_snapshot_expire_watchdog();
+#endif
 #endif
 	return;
 }
@@ -524,6 +528,10 @@ static int exynos_ufs_init(struct ufs_hba *hba)
 	/* set features, such as caps or quirks */
 	exynos_ufs_set_features(hba);
 
+#if IS_ENABLED(CONFIG_SEC_UFS_FEATURE)
+	ufs_sec_adjust_caps_quirks(hba);
+#endif
+
 	exynos_ufs_fmp_init(hba);
 
 	exynos_ufs_srpmb_config(hba);
@@ -641,6 +649,7 @@ static void __requeue_after_reset(struct ufs_hba *hba, bool reset)
 			pr_err("%s: tag %d, cmd %02x requeued\n", __func__,
 					index, cmd->cmnd[0]);
 		}
+		ufshcd_crypto_clear_prdt(hba, lrbp);
 		lrbp->cmd = NULL;
 		ufshcd_release(hba);
 		scsi_done(cmd);
@@ -663,12 +672,19 @@ static void exynos_ufs_init_host(struct ufs_hba *hba)
 			goto success;
 	} while (time_before(jiffies, timeout));
 
+#if IS_ENABLED(CONFIG_SEC_UFS_FEATURE)
+	/* check device_stuck info before host reset */
+	ufs_sec_check_device_stuck();
+#endif
+
 	dev_err(ufs->dev, "timeout host sw-reset\n");
 
 	exynos_ufs_dump_info(hba, &ufs->handle, ufs->dev);
 	exynos_ufs_fmp_dump_info(hba);
+#if !IS_ENABLED(CONFIG_SAMSUNG_PRODUCT_SHIP)
 #ifndef CONFIG_SCSI_UFS_EXYNOS_BLOCK_WDT_RST
 	dbg_snapshot_expire_watchdog();
+#endif
 #endif
 	goto out;
 
@@ -843,6 +859,7 @@ static int exynos_ufs_hce_enable_notify(struct ufs_hba *hba,
 		__thaw_cport_logger(&ufs->handle);
 
 		ufs->h_state = H_RESET;
+		ufs->skip_flush = false;
 
 		unipro_writel(&ufs->handle, DBG_SUITE1_ENABLE,
 			UNIP_PA_DBG_OPTION_SUITE_1);
@@ -1233,7 +1250,7 @@ static void exynos_ufs_hibern8_notify(struct ufs_hba *hba, enum uic_cmd_dme cmd,
 }
 
 static int __exynos_ufs_suspend(struct ufs_hba *hba, enum ufs_pm_op pm_op,
-				enum ufs_notify_change_status notify)
+								enum ufs_notify_change_status notify)
 {
 	struct exynos_ufs *ufs = to_exynos_ufs(hba);
 	int ret;
@@ -1244,6 +1261,13 @@ static int __exynos_ufs_suspend(struct ufs_hba *hba, enum ufs_pm_op pm_op,
 
 	if (notify != POST_CHANGE)
 		return 0;
+
+#if IS_ENABLED(CONFIG_SEC_UFS_FEATURE)
+	if (hba->shutting_down)
+		ufs_sec_print_err_info(hba);
+	else
+		ufs_sec_print_err();
+#endif
 
 	/* Make sure AH8 FSM is at Hibern State.
 	 * When doing SW H8 Enter UIC CMD, don't need to check this state.
@@ -1327,6 +1351,15 @@ static int __apply_dev_quirks(struct ufs_hba *hba)
 		unipro_readl(handle, UNIP_PA_HIBERN8TIME) * H8T_GRANULARITY;
 	p->ah8_brefclkgatingwaittime = ref_gate_margin;
 
+#if IS_ENABLED(CONFIG_SEC_UFS_FEATURE)
+	/* check only at the first init */
+	if (!(hba->eh_flags || hba->pm_op_in_progress)) {
+		/* sec specific features */
+		ufs_sec_set_features(hba);
+	}
+	ufs_sec_config_features(hba);
+#endif
+
 	return 0;
 }
 
@@ -1344,6 +1377,10 @@ static void exynos_ufs_register_vendor_hooks(void)
 {
 	register_trace_android_vh_ufs_compl_command(exynos_ufs_compl_nexus_t_xfer_req, NULL);
 	register_trace_android_vh_ufs_check_int_errors(__check_int_errors, NULL);
+#if IS_ENABLED(CONFIG_SEC_UFS_FEATURE)
+	/* register vendor hooks */
+	ufs_sec_register_vendor_hooks();
+#endif
 }
 
 /* to make device state active */
@@ -1378,11 +1415,45 @@ static int __device_reset(struct ufs_hba *hba)
 		}
 	}
 
-	/* to give device time to organize internally */
-	if (hba->eh_flags & UFSHCD_EH_IN_PROGRESS)
+	/* guarantee device internal cache flush */
+	if (hba->eh_flags && !ufs->skip_flush) {
+		dev_info(hba->dev, "%s: Waiting ufs device internal cache flush\n",
+			__func__);
 		ssleep(2);
-
+		ufs->skip_flush = true;
+#if IS_ENABLED(CONFIG_SEC_UFS_FEATURE)
+		ufs_sec_inc_hwrst_cnt();
+#endif
+#if IS_ENABLED(CONFIG_SCSI_UFS_TEST_MODE)
+		/* no dump for some cases, get dump before recovery */
+		exynos_ufs_dump_debug_info(hba);
+#endif
+	}
 	return 0;
+}
+
+#define UFS_TEST_COUNT 3
+
+static void exynos_ufs_event_notify(struct ufs_hba *hba,
+		enum ufs_event_type evt, void *data)
+{
+#if IS_ENABLED(CONFIG_SCSI_UFS_TEST_MODE)
+	struct ufs_event_hist *e;
+
+	e = &hba->ufs_stats.event[evt];
+
+	if ((e->cnt > UFS_TEST_COUNT) &&
+			(evt == UFS_EVT_PA_ERR ||
+			evt == UFS_EVT_DL_ERR ||
+			evt == UFS_EVT_LINK_STARTUP_FAIL)) {
+		exynos_ufs_dump_debug_info(hba);
+		BUG();
+	}
+#endif
+
+#if IS_ENABLED(CONFIG_SEC_UFS_FEATURE)
+	ufs_sec_inc_op_err(hba, evt, data);
+#endif
 }
 
 static void exynos_ufs_config_scsi_dev(struct scsi_device *sdev)
@@ -1396,6 +1467,7 @@ static struct ufs_hba_variant_ops exynos_ufs_ops = {
 	.setup_clocks = exynos_ufs_setup_clocks,
 	.hce_enable_notify = exynos_ufs_hce_enable_notify,
 	.link_startup_notify = exynos_ufs_link_startup_notify,
+	.event_notify = exynos_ufs_event_notify,
 	.pwr_change_notify = exynos_ufs_pwr_change_notify,
 	.setup_xfer_req = exynos_ufs_set_nexus_t_xfer_req,
 	.setup_task_mgmt = exynos_ufs_set_nexus_t_task_mgmt,
@@ -1408,7 +1480,7 @@ static struct ufs_hba_variant_ops exynos_ufs_ops = {
 	.apply_dev_quirks = __apply_dev_quirks,
 	.fixup_dev_quirks = __fixup_dev_quirks,
 	.device_reset = __device_reset,
-        .config_scsi_dev = exynos_ufs_config_scsi_dev,
+	.config_scsi_dev = exynos_ufs_config_scsi_dev,
 };
 
 /*
@@ -1475,6 +1547,7 @@ static int exynos_ufs_populate_dt_extern(struct device *dev, struct exynos_ufs *
 	if (!is_dma_coherent) {
 		ufs_ext_ignore[EXT_SYSREG] = 1;
 		dev_info(dev, "no 'dma-coherent', ufs iocc disabled\n");
+		goto out;
 	}
 
 	for (i = 0, reg = &ufs->regmap_sys, cxt = &ufs->cxt_iocc;
@@ -1554,6 +1627,7 @@ static int exynos_ufs_populate_dt(struct device *dev, struct exynos_ufs *ufs)
 	dev_info(dev, "exynos ufs evt version : %d\n",
 			ufs->cal_param.evt_ver);
 
+
 	/* PM QoS */
 	child_np = of_get_child_by_name(np, "ufs-pm-qos");
 	ufs->pm_qos_int_value = 0;
@@ -1571,7 +1645,7 @@ static int exynos_ufs_populate_dt(struct device *dev, struct exynos_ufs *ufs)
 
 //	ufs_perf_populate_dt(ufs->perf, np);
 
-	ufs->ah8_ahit = FIELD_PREP(UFSHCI_AHIBERN8_TIMER_MASK, 10) |
+	ufs->ah8_ahit = FIELD_PREP(UFSHCI_AHIBERN8_TIMER_MASK, 20) |
 		    FIELD_PREP(UFSHCI_AHIBERN8_SCALE_MASK, 2);
 
 	if (ufs->ah8_ahit) {
@@ -2150,6 +2224,10 @@ static int exynos_ufs_probe(struct platform_device *pdev)
 	/* init vcc off time */
 	ufs->vcc_off_time = -1LL;
 
+#if IS_ENABLED(CONFIG_SEC_UFS_FEATURE)
+	ufs_sec_init_logging(dev);
+#endif
+
 	/* register vendor hooks: compl_commmand, etc */
 	exynos_ufs_register_vendor_hooks();
 	timer_setup(&ufs->sync_cache_timer, __sync_cache_timer_fn, 0);
@@ -2167,6 +2245,8 @@ static int exynos_ufs_remove(struct platform_device *pdev)
 
 	ufs_host_index--;
 
+	del_timer_sync(&ufs->sync_cache_timer);
+
 	exynos_ufs_sysfs_exit(ufs);
 
 	disable_irq(hba->irq);
@@ -2182,6 +2262,9 @@ static int exynos_ufs_remove(struct platform_device *pdev)
 
 	exynos_ufs_ctrl_phy_pwr(ufs, false);
 
+#if IS_ENABLED(CONFIG_SEC_UFS_FEATURE)
+	ufs_sec_remove_features(hba);
+#endif
 	return 0;
 }
 
@@ -2203,6 +2286,7 @@ static int exynos_ufs_suspend(struct device *dev)
 	ufs->vcc_off_time = ktime_get();
 
 	return ret;
+
 }
 
 static int exynos_ufs_resume(struct device *dev)
@@ -2241,21 +2325,19 @@ resume:
 
 static void exynos_ufs_shutdown(struct platform_device *pdev)
 {
-#if IS_ENABLED(CONFIG_SCSI_UFS_PERF)
- 	struct exynos_ufs *ufs = dev_get_platdata(&pdev->dev);
-#endif
- 	struct ufs_hba *hba;
- 
+	struct exynos_ufs *ufs = dev_get_platdata(&pdev->dev);
+	struct ufs_hba *hba;
+
 	pr_info("%s: +++\n", __func__);
 
- 	hba = (struct ufs_hba *)platform_get_drvdata(pdev);
- 
+	hba = (struct ufs_hba *)platform_get_drvdata(pdev);
+
+	del_timer_sync(&ufs->sync_cache_timer);
+
 	hba->ufshcd_state = UFSHCD_STATE_ERROR;
 
-#if IS_ENABLED(CONFIG_SCSI_UFS_PERF)
 	if (ufs->perf)
 		ufs_perf_exit(ufs->perf);
-#endif
  
 	pr_info("%s: ---\n", __func__);
 }
