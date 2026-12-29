@@ -1,6 +1,6 @@
-#include <soc/samsung/pwrcal-env.h>
-#include <soc/samsung/pmucal/pmucal_common.h>
-#include <soc/samsung/pmucal/pmucal_rae.h>
+#include "../pwrcal-env.h"
+#include "include/pmucal_common.h"
+#include "include/pmucal_rae.h"
 #include "../asv.h"
 #include <soc/samsung/exynos/exynos-adv-tracer-ipc.h>
 

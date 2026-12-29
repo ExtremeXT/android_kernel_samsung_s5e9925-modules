@@ -1,7 +1,7 @@
 #ifndef __PMUCAL_COMMON_H__
 #define __PMUCAL_COMMON_H__
 
-#include <soc/samsung/pwrcal-env.h>
+#include "../../pwrcal-env.h"
 
 #ifdef PWRCAL_TARGET_LINUX
 #include <linux/types.h>

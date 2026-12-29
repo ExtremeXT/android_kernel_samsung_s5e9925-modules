@@ -1,5 +1,5 @@
-#include <soc/samsung/pmucal/pmucal_chub.h>
-#include <soc/samsung/pmucal/pmucal_rae.h>
+#include "include/pmucal_chub.h"
+#include "include/pmucal_rae.h"
 
 /**
  *  pmucal_chub_on - chub block power on.

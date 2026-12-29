@@ -60,6 +60,7 @@ filegroup(
     srcs = glob([
         "include/**/*.h",
         "include/**/uapi/*.h",
+        "drivers/**/*.h",
     ] + [
         "Makefile.include",
     ]),
