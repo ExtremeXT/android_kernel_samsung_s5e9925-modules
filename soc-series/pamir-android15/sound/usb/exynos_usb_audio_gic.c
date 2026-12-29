@@ -38,6 +38,10 @@
 
 #include "../../drivers/usb/host/xhci.h"
 
+#if IS_ENABLED(CONFIG_SEC_USB_CB)
+#include <linux/usb/sec_usb_cb.h>
+#endif
+
 #define DEBUG 1
 #define PARAM1 0x4
 #define PARAM2 0x8
@@ -579,6 +583,18 @@ static int exynos_usb_audio_pcm(bool is_open, bool direction)
 	struct platform_device *pdev = usb_audio.abox;
 	struct device *dev = &pdev->dev;
 	int ret = 0;
+#if IS_ENABLED(CONFIG_SEC_USB_CB)
+	int enable = 0, type = 0;
+
+	if (is_open)
+		enable = 1;
+
+	if (direction == SNDRV_PCM_STREAM_PLAYBACK)
+		type = SEC_CB_PCM_PLAYBACK;
+	else
+		type = SEC_CB_PCM_CAPTURE;
+	store_usblog_notify_cb(type, (void *)&enable, NULL);
+#endif
 
 	if (DEBUG)
 		dev_info(dev, "USB_AUDIO_IPC : %s\n", __func__);
