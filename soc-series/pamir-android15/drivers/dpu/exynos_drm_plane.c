@@ -14,10 +14,8 @@
 #include <drm/drm_atomic_helper.h>
 #include <drm/drm_plane_helper.h>
 #include <drm/drm_fourcc.h>
+#include <drm/drm_plane.h>
 #include <drm/drm_blend.h>
-#include <drm/drm_framebuffer.h>
-
-
 #include <exynos_drm_drv.h>
 #include <exynos_drm_crtc.h>
 #include <exynos_drm_fb.h>
@@ -40,6 +38,11 @@ exynos_drm_plane_duplicate_state(struct drm_plane *plane)
 	memcpy(copy, exynos_state, sizeof(*exynos_state));
 	copy->hdr_en = false;
 
+	/*
+	 * FIX: Properly reference count the split blob
+	 * __drm_atomic_helper_plane_duplicate_state doesn't handle
+	 * driver-specific blob properties like 'split'
+	 */
 	if (copy->split)
 		drm_property_blob_get(copy->split);
 
@@ -53,6 +56,9 @@ static void exynos_drm_plane_destroy_state(struct drm_plane *plane,
 	struct exynos_drm_plane_state *old_exynos_state =
 					to_exynos_plane_state(old_state);
 
+	/*
+	 * FIX: Release split blob reference to prevent memory leak
+	 */
 	drm_property_blob_put(old_exynos_state->split);
 
 	__drm_atomic_helper_plane_destroy_state(old_state);
@@ -236,7 +242,7 @@ static int exynos_plane_atomic_check(struct drm_plane *plane,
 				     struct drm_atomic_state *state)
 {
 	struct drm_plane_state *new_plane_state =
-			drm_atomic_get_new_plane_state(state, plane);
+				drm_atomic_get_new_plane_state(state, plane);
 	struct exynos_drm_plane *exynos_plane = to_exynos_plane(plane);
 	struct drm_crtc_state *new_crtc_state;
 	struct exynos_drm_crtc_state *new_exynos_crtc_state;
@@ -244,7 +250,6 @@ static int exynos_plane_atomic_check(struct drm_plane *plane,
 	int ret = 0;
 
 	DRM_DEBUG("%s +\n", __func__);
-
 
 	if (!new_plane_state->crtc || !new_plane_state->fb)
 		return 0;

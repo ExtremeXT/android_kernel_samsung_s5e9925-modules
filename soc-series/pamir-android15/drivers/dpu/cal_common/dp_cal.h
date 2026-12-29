@@ -28,7 +28,7 @@
 #include "../../usb/dwc3/exynos-otg.h"
 #endif
 
-#include <soc/samsung/exynos/exynos-soc.h>
+#include <linux/soc/samsung/exynos-soc.h>
 
 /* Display HW enum definition */
 enum dp_dynamic_range_type {

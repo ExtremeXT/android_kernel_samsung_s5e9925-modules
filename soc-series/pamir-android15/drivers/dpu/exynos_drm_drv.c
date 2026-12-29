@@ -23,8 +23,7 @@
 #include <drm/drm_drv.h>
 #include <drm/drm_ioctl.h>
 #include <drm/drm_vblank.h>
-#include <drm/drm_framebuffer.h>
-#include <drm/drm_blend.h>
+#include <drm/drm_fbdev_generic.h>
 
 #include <exynos_drm_drv.h>
 #include <exynos_drm_fbdev.h>
@@ -39,6 +38,12 @@
 #include <exynos_drm_partial.h>
 #include <exynos_drm_tui.h>
 #include <exynos_drm_recovery.h>
+#include <drm/drm_device.h>
+
+#if IS_ENABLED(CONFIG_DRM_MCD_COMMON)
+#include <mcd_drm_helper.h>
+#include <linux/delay.h>
+#endif
 
 #define CREATE_TRACE_POINTS
 #include <dpu_trace.h>
@@ -48,6 +53,16 @@
 #define DRIVER_DATE	"20110530"
 #define DRIVER_MAJOR	1
 #define DRIVER_MINOR	0
+
+#if IS_ENABLED(CONFIG_DRM_PANEL_MCD_COMMON)
+int no_display;
+module_param(no_display, int, S_IRUGO);
+EXPORT_SYMBOL(no_display);
+int bypass_display;
+EXPORT_SYMBOL(bypass_display);
+int commit_retry;
+EXPORT_SYMBOL(commit_retry);
+#endif
 
 #define for_each_crtc_in_state(__state, crtc, __i)			\
 	for ((__i) = 0;							\
@@ -183,6 +198,7 @@ exynos_atomic_check_windows(struct drm_device *dev, struct drm_atomic_state *sta
 	struct drm_crtc *crtc;
 	struct drm_crtc_state *old_crtc_state, *new_crtc_state;
 	unsigned int win_mask;
+	bool need_wait = false;
 	int i;
 
 	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state, new_crtc_state, i) {
@@ -217,6 +233,9 @@ exynos_atomic_check_windows(struct drm_device *dev, struct drm_atomic_state *sta
 			new_exynos_crtc_state->reserved_win_mask &= ~win_mask;
 		} else {
 			struct exynos_drm_private *priv = dev->dev_private;
+			struct drm_crtc_commit *old_commit = old_crtc_state->commit;
+
+retry:
 			mutex_lock(&priv->lock);
 			win_mask = find_set_bits_mask(priv->available_win_mask, new_win_cnt - old_win_cnt);
 			if (!win_mask) {
@@ -224,6 +243,12 @@ exynos_atomic_check_windows(struct drm_device *dev, struct drm_atomic_state *sta
 						crtc->name, old_win_cnt, new_win_cnt,
 						priv->available_win_mask);
 				mutex_unlock(&priv->lock);
+				if (old_exynos_crtc_state->freed_win_mask && !need_wait) {
+					wait_for_completion_timeout(&old_commit->hw_done, msecs_to_jiffies(20));
+					need_wait = true;
+					pr_info("%s, re-check the window resource\n", __func__);
+					goto retry;
+				}
 				return -ENOENT;
 			}
 			pr_debug("%s: current win_mask=0x%x new=0x%x avail=0x%x\n", crtc->name,
@@ -333,6 +358,28 @@ static int exynos_atomic_add_affected_objects(struct drm_device *dev,
 	return 0;
 }
 
+#if IS_ENABLED(CONFIG_DRM_MCD_COMMON)
+int exynos_drm_check_frame_skip(struct drm_atomic_state *state)
+{
+	int i;
+	struct drm_crtc *crtc;
+	struct exynos_drm_crtc *exynos_crtc;
+	struct drm_crtc_state *old_crtc_state, *new_crtc_state;
+
+	for_each_oldnew_crtc_in_state(state, crtc, old_crtc_state, new_crtc_state, i) {
+		exynos_crtc = to_exynos_crtc(crtc);
+		if (mcd_drm_check_commit_retry(exynos_crtc, __func__)) {
+			usleep_range(16600, 16700);
+			return -EAGAIN;
+		}
+	}
+
+	return 0;
+}
+
+#endif
+
+
 int exynos_atomic_check(struct drm_device *dev, struct drm_atomic_state *state)
 {
 	int ret;
@@ -353,6 +400,11 @@ int exynos_atomic_check(struct drm_device *dev, struct drm_atomic_state *state)
 
 	exynos_atomic_prepare_partial_update(state);
 
+#if IS_ENABLED(CONFIG_DRM_MCD_COMMON)
+	ret = exynos_drm_check_frame_skip(state);
+	if (ret)
+		goto out;
+#endif
 	ret = drm_atomic_normalize_zpos(dev, state);
 	if (ret)
 		goto out;
@@ -503,7 +555,7 @@ static void commit_tail(struct drm_atomic_state *old_state)
 	for_each_crtc_in_state(old_state, crtc, i) {
 		const struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
 
-		if (exynos_crtc->profiler) 
+		if (exynos_crtc->profiler)
 			exynos_profiler_update_ems_fence_cnt(exynos_crtc->profiler);
 
 		recovery = check_recovery_state(crtc);
@@ -967,7 +1019,7 @@ static void exynos_drm_platform_shutdown(struct platform_device *pdev)
 	}
 
 	if (drm_atomic_commit(state))
-		pr_err("%s: failed to commit shutdown\n", __func__);
+                pr_err("%s: failed to commit shutdown\n", __func__);
 
 free:
 	drm_atomic_state_put(state);
