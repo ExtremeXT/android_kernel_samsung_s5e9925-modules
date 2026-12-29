@@ -19,7 +19,7 @@
 #include <linux/seq_file.h>
 #include <linux/slab.h>
 #include <linux/rwlock.h>
-
+#include <linux/sec_mm.h>
 #include <trace/hooks/mm.h>
 
 #include "page_pool.h"
@@ -379,6 +379,17 @@ static void show_dmaheap_total_handler(void *data, unsigned int filter, nodemask
 		pr_info("%s: %llukb ", heap->name, total_size_kb);
 }
 
+static void show_dmaheap_meminfo(void *data, struct seq_file *m)
+{
+	struct samsung_dma_heap *heap = data;
+	u64 total_size_kb = samsung_heap_total_kbsize(heap);
+
+	if (total_size_kb == 0)
+		return;
+
+	show_val_meminfo(m, heap->name, total_size_kb);
+}
+
 static int samsung_heap_read_dt(struct samsung_dma_heap *heap, struct device *dev)
 {
 	unsigned int alignment = PAGE_SIZE, order, protid = 0;
@@ -482,6 +493,8 @@ int samsung_heap_add(struct samsung_dma_heap *heap)
 
 	dma_coerce_mask_and_coherent(dma_heap_get_dev(heap->dma_heap), DMA_BIT_MASK(36));
 	register_trace_android_vh_show_mem(show_dmaheap_total_handler, heap);
+	if (!strncmp(heap->name, "system", strlen("system")))
+		register_trace_android_vh_meminfo_proc_show(show_dmaheap_meminfo, heap);
 
 	pr_info("Registered %s dma-heap (ops: %ps) successfully\n", heap->name, heap->ops);
 
@@ -616,6 +629,10 @@ static int __init samsung_dma_heap_init(void)
 	if (ret)
 		goto err_trace;
 
+	ret = rbin_dma_heap_init();
+	if (ret)
+		goto err_rbin;
+
 	dma_heap_add_exception_area();
 	dma_heap_debug_init();
 	dmabuf_container_init();
@@ -623,6 +640,8 @@ static int __init samsung_dma_heap_init(void)
 
 	return 0;
 
+err_rbin:
+	dmabuf_trace_remove();
 err_trace:
 	secure_system_dma_heap_exit();
 err_secure_system:
@@ -645,6 +664,7 @@ err_kobj:
 
 static void __exit samsung_dma_heap_exit(void)
 {
+	rbin_dma_heap_exit();
 	dmabuf_trace_remove();
 	secure_system_dma_heap_exit();
 	system_dma_heap_exit();

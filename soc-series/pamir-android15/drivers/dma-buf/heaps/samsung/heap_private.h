@@ -20,6 +20,7 @@
 #include <linux/platform_device.h>
 #include <linux/scatterlist.h>
 #include <linux/slab.h>
+#include <linux/sec_mm.h>
 
 #include "secure_buffer.h"
 #include "deferred-free-helper.h"
@@ -347,6 +348,18 @@ static inline int __init gcma_dma_heap_init(void)
 #define gcma_dma_heap_exit() do { } while (0)
 #endif
 
+
+#if defined(CONFIG_RBIN)
+int __init rbin_dma_heap_init(void);
+void rbin_dma_heap_exit(void);
+#else
+static inline int __init rbin_dma_heap_init(void)
+{
+	return 0;
+}
+
+#define rbin_dma_heap_exit() do { } while (0)
+#endif
 
 #define DMAHEAP_PREFIX "[Exynos][DMA-HEAP] "
 #define perr(format, arg...) \
