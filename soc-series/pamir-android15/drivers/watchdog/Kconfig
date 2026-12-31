@@ -5,12 +5,17 @@
 #
 
 config S3C2410_WATCHDOG_EXT
-	tristate "S3C2410 Watchdog"
-	depends on ARCH_S3C24XX || ARCH_S3C64XX || ARCH_S5PV210 || ARCH_EXYNOS || \
+	tristate "S3C2410 Watchdog driver for External module"
+	depends on ARCH_S3C24XX || ARCH_S3C64XX || ARCH_S5PV210 || \
+		   ARCH_EXYNOS || ARCH_EXYNOS_RISCV || \
 		   COMPILE_TEST
 	select WATCHDOG_CORE
 	select MFD_SYSCON if ARCH_EXYNOS
 	help
+	  This external driver were copied from original linux mainline.
+	  We are modifying this driver as module, but mainline cannot accept
+	  recent driver changes. So, detatch from mainline and modify here.
+
 	  Watchdog timer block in the Samsung SoCs. This will reboot
 	  the system when the timer expires with the watchdog enabled.
 
@@ -36,7 +41,7 @@ config S3C2410_EXT_SHUTDOWN_REBOOT
 
 config S3C2410_EXT_BUILTIN_WATCHDOG
 	bool "Support S3C2410 Built-in Watchdog API"
-	depends on S3C2410_WATCHDOG
+	depends on S3C2410_WATCHDOG_EXT
 	default n
 	help
 	  Supports direct WDT reset API for builtin call only.
@@ -44,6 +49,3 @@ config S3C2410_EXT_BUILTIN_WATCHDOG
 	  direct watchdog reset API. But when it works as kernel module,
 	  builtin APIs cannot use it.
 	  So, support direct WDT reset API only for SOC debug purpose.
-
-
-
