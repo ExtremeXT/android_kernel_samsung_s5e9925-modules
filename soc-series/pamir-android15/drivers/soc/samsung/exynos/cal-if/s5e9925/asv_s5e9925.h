@@ -232,7 +232,7 @@ int id_get_product_line(void)
 int id_get_asb_ver(void)
 {
 	return id_tbl.asb_version;
-}
+} EXPORT_SYMBOL(id_get_asb_ver);
 #if IS_ENABLED(CONFIG_SHOW_ASV)
 int print_asv_table(char *buf)
 {
