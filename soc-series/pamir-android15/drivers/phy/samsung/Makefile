@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0
 obj-$(CONFIG_PHY_EXYNOS_MIPI_DSIM)	+= phy-exynos-mipi-dsim.o
+obj-$(CONFIG_PHY_EXYNOS_MIPI)      	+= phy-exynos-mipi.o
 ifneq ($(CONFIG_PHY_EXYNOS_USBDRD_EUSB),)
 obj-$(CONFIG_PHY_EXYNOS_USBDRD_EUSB)	+= phy-exynos-usbdrd-super.o
 phy-exynos-usbdrd-super-y		+= phy-exynos-usbdrd-eusb.o

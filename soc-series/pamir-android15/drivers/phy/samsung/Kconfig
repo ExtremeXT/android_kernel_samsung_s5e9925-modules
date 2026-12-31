@@ -105,3 +105,11 @@ config EXYNOS_PHYCAL_IF
 	tristate "Exynos PHY CAL interface driver"
 	help
 	  This driver provides PHY interface for Exynos.
+
+config PHY_EXYNOS_MIPI
+    tristate "Samsung EXYNOS SoC MIPI CSI/DSI D/C-PHY driver"
+    depends on HAS_IOMEM
+    depends on ARCH_EXYNOS && OF || COMPILE_TEST
+     help
+        Support for MIPI CSI and MIPI DSI DPHY found on Samsung
+        and EXYNOS SoCs.

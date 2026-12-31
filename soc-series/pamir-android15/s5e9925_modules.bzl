@@ -95,6 +95,7 @@ _VENDOR_MODULE_LIST = [
     "drivers/irqchip/exynos/irq-gic-v3-vh.ko",
     "drivers/dpu/exynos-drm.ko",
     "drivers/dpu/panel/panel-samsung-drv.ko",
+    "drivers/phy/samsung/phy-exynos-mipi.ko",
     "drivers/phy/samsung/phy-exynos-mipi-dsim.ko",
     "drivers/dpu/panel/panel-samsung-s6e3fac.ko",
     "drivers/dpu/panel/panel-samsung-s6e3fab.ko",
